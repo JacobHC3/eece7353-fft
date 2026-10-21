@@ -1,0 +1,16 @@
+sim/*
+!sim/.gitkeep
+*.vcd
+*.fst
+*.vvp
+obj_dir/
+__pycache__/
+.venv/
+.DS_Store
+xcelium.d/
+xrun.*
+csrc/
+simv*
+ucli.key
+*.log
+!syn/**/*.log
