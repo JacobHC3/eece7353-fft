@@ -25,7 +25,7 @@ waves:
 	gtkwave $(SIM_DIR)/$(TB).vcd &
 
 lint:
-	verilator --lint-only -Wall --top-module $(TOP) $(RTL)
+	verilator --lint-only -Wall -Irtl --top-module $(TOP) $(RTL)
 
 vectors:
 	python3 model/fft_model.py --out $(VEC_DIR)
