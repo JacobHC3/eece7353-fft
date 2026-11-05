@@ -69,8 +69,6 @@
 | --- | --- | --- |
 | | | |
 
-## 9. Open questions
 
-- Which 45 nm standard cell library and DRC/LVS decks are installed on the COE servers (Nangate45/FreePDK45 or Cadence GPDK045)? Sets the supply voltage and corner.
-- Twiddle value +1.0: bypass the multiplier or use 32767 (1 LSB error)?
-- Date of the Verilog checkoff.
+
+
