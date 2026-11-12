@@ -13,8 +13,9 @@
 ## 2026-11-11 (Jacob)
 
 ### Changes
-- Delay line, fft control, input deserializer, and the first butterfly module code added.
-- Corresponding test benches added and functionality was verified.
+- Delay line, fft control, input deserializer, output serializer, and the first + second butterfly module code added.
+- Corresponding test benches added for control, in deser, and delay line and their functionality was verified.
+- Python fft model code removed.
 
 ### Decisions
-- Twiddle factors to be generated outside of utilizing a python model.
+- Twiddle factors to be generated outside of utilizing a python model to keep everything in verilog. Method TBD.

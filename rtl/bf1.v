@@ -14,24 +14,26 @@ module bf1
     output wire signed [`DATA_W-1:0]  out_im,
     output wire        [`INDEX_W-1:0] out_idx
 );
-    // Bit index used to determine sel value from in_idx (half frame index).
+    // Bit index used to determine sel value from in_idx (half 2*DELAY index).
     localparam SEL_BIT = $clog2(DELAY);
     // Equalize delay index to be 6-bits instead of 32-bits.
     localparam [`INDEX_W-1:0] DELAY_IDX = DELAY[`INDEX_W-1:0];
 
-    // Value of the bit position of the half frame index
+    // Value of the bit position of the half 2*DELAY index
     wire                      sel = in_idx[SEL_BIT];
     
     wire signed [`DATA_W-1:0] dl_in_re;
     wire signed [`DATA_W-1:0] dl_in_im;
     wire signed [`DATA_W-1:0] fb_re;
     wire signed [`DATA_W-1:0] fb_im;
+    
 
     // Calculate the sum and difference of the input and feedback values to 17 bits so carry isnt lost.
     wire signed [`DATA_W:0] sum_re  = fb_re + in_re;
     wire signed [`DATA_W:0] sum_im  = fb_im + in_im ;
     wire signed [`DATA_W:0] diff_re = fb_re - in_re;
     wire signed [`DATA_W:0] diff_im = fb_im - in_im;
+    wire unused_lsbs = &{1'b0, sum_re[0], sum_im[0], diff_re[0], diff_im[0]};
     
     // Delay line for the butterfly operation inputs concatenated real and imaginary parts.
     delay_line #(
@@ -67,10 +69,10 @@ module bf1
         end else begin 
             out_en_r <= 1'b0;
             if (in_en) begin
-                if (sel)
+                if (sel) begin
                     primed <= 1'b1;
                 end 
-                // Ensures no output for the first DELAY samples after a reset and also when sel isnt always 1.
+                // Ensures no output for the first DELAY samples after a reset.
                 // Sums are always valid but differences are outputted when sel isnt 1.
                 out_en_r  <= sel | primed;
                 // Dropping bit 0 of sum divides by 2.
