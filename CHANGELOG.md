@@ -19,3 +19,9 @@
 
 ### Decisions
 - Twiddle factors to be generated outside of utilizing a python model to keep everything in verilog. Method TBD.
+
+## 2026-11-12 (Jacob)
+
+### Changes
+- Wrote the rest of the verlilog blocks awaiting full testbenches. 
+- Developed verilog based twiddle factor generation for the x64 twiddle factor multiplication, avoiding the use of a python based fft model for deriving the factor values.

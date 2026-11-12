@@ -36,7 +36,7 @@ module bf2 #(
     wire signed [`DATA_W:0] diff_re = fb_re - b_re;
     wire signed [`DATA_W:0] sum_im  = rot_bit ? fb_im - b_im : fb_im + b_im;
     wire signed [`DATA_W:0] diff_im = rot_bit ? fb_im + b_im : fb_im - b_im;
-    wire unused_lsbs = &{1'b0, sum_re[0], sum_im[0], diff_re[0], diff_im[0]};
+    wire empty_lsbs = &{1'b0, sum_re[0], sum_im[0], diff_re[0], diff_im[0]};
 
     delay_line #(
         .DEPTH (DELAY),
