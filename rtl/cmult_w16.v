@@ -15,7 +15,7 @@ module cmult_w16 (
 
     // TODO: decode the W16 exponent from in_idx.
     // TODO: trivial rotations (1, -j) by swap/negate; cos(pi/8), sin(pi/8), sqrt(2)/2 by shift-and-add constants.
-    // TODO: round and saturate to Q1.15; pipeline to match the model latency.
+    // TODO: round and saturate to Q1.15; record the pipeline latency in SPEC.md.
 
     assign out_en  = 1'b0;
     assign out_re  = {`DATA_W{1'b0}};

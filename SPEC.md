@@ -53,7 +53,7 @@
 
 ## 5. Verification plan
 
-<!-- Model, vector format, unit and top-level testbenches, test case list, pass criteria. -->
+<!-- Vector format, unit and top-level testbenches, test case list, pass criteria. -->
 
 ## 6. Constraints
 

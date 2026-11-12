@@ -23,7 +23,7 @@ module cmult_w64 (
     );
 
     // TODO: out = in * tw: re = in_re*tw_re - in_im*tw_im, im = in_re*tw_im + in_im*tw_re.
-    // TODO: round the 32-bit products back to Q1.15 and saturate; pipeline to match the model latency.
+    // TODO: round the 32-bit products back to Q1.15 and saturate; record the pipeline latency in SPEC.md.
 
     assign out_en  = 1'b0;
     assign out_re  = {`DATA_W{1'b0}};
