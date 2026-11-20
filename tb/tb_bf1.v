@@ -1,111 +1,127 @@
-// Self-checking testbench for bf1. Set DELAY to the stage under test.
-// Vector files: one complex sample per line, 8 hex digits {re[15:0], im[15:0]}.
 `include "fft_defs.vh"
 `timescale 1ns/1ps
 
+// Tests bf1 at DELAY 32, 8 and 2 against the expected halved sum and difference outputs.
 module tb_bf1;
+    localparam FRAMES  = 5;
+    localparam SAMPLES = FRAMES * `FFT_SIZE;
 
-    localparam DELAY          = 32;
-    localparam CLK_PERIOD_NS  = 5.0;
-    localparam MAX_SAMPLES    = 4096;
-    localparam TIMEOUT_CYCLES = 100000;
-    localparam MAX_REPORTED   = 10;
+    reg clk = 1'b0;
+    reg rst_n = 1'b0;
+    reg in_en = 1'b0;
+    reg signed [`DATA_W-1:0]  in_re = {`DATA_W{1'b0}};
+    reg signed [`DATA_W-1:0]  in_im = {`DATA_W{1'b0}};
+    reg        [`INDEX_W-1:0] in_idx = {`INDEX_W{1'b0}};
 
-    reg         clk = 1'b0;
-    reg         rst_n = 1'b0;
-    reg         in_en = 1'b0;
-    reg  [15:0] in_re = 16'd0;
-    reg  [15:0] in_im = 16'd0;
-    reg  [`INDEX_W-1:0] in_idx = {`INDEX_W{1'b0}};
-    wire        out_en;
-    wire [15:0] out_re;
-    wire [15:0] out_im;
-    wire [`INDEX_W-1:0] out_idx;
+    reg signed [`DATA_W-1:0] stim_re [0:SAMPLES-1];
+    reg signed [`DATA_W-1:0] stim_im [0:SAMPLES-1];
 
-    reg [31:0] in_mem  [0:MAX_SAMPLES-1];
-    reg [31:0] exp_mem [0:MAX_SAMPLES-1];
+    // Clock: 5 ns period = 200 MHz
+    always #2.5 clk = ~clk;
 
-    reg [1023:0] vec_dir;
-    reg [1023:0] vcd_path;
-    integer sample_count;
-    integer out_count;
-    integer error_count;
-    integer cycle_count;
-    integer i;
+    // One bf1 instance per DELAY value, all fed the same input stream.
+    genvar stage_i;
+    generate
+        for (stage_i = 0; stage_i < 3; stage_i = stage_i + 1) begin : stage
+            localparam DELAY = (stage_i == 0) ? 32 : (stage_i == 1) ? 8 : 2;
 
-    always #(CLK_PERIOD_NS/2.0) clk = ~clk;
+            wire                      out_en;
+            wire signed [`DATA_W-1:0] out_re;
+            wire signed [`DATA_W-1:0] out_im;
+            wire       [`INDEX_W-1:0] out_idx;
 
-    bf1 #(.DELAY(DELAY)) dut (
-        .clk    (clk),
-        .rst_n  (rst_n),
-        .in_en  (in_en),
-        .in_re  (in_re),
-        .in_im  (in_im),
-        .in_idx (in_idx),
-        .out_en (out_en),
-        .out_re (out_re),
-        .out_im (out_im),
-        .out_idx(out_idx)
-    );
+            bf1 #(.DELAY(DELAY)) dut (
+                .clk     (clk),
+                .rst_n   (rst_n),
+                .in_en   (in_en),
+                .in_re   (in_re),
+                .in_im   (in_im),
+                .in_idx  (in_idx),
+                .out_en  (out_en),
+                .out_re  (out_re),
+                .out_im  (out_im),
+                .out_idx (out_idx)
+            );
 
-    // Scoreboard: compare every output sample against the model, in order.
-    always @(posedge clk) begin
-        if (rst_n && out_en) begin
-            if ({out_re, out_im} !== exp_mem[out_count]) begin
-                error_count = error_count + 1;
-                if (error_count <= MAX_REPORTED)
-                    $display("MISMATCH sample %0d: got re=%h im=%h, expected re=%h im=%h",
-                             out_count, out_re, out_im,
-                             exp_mem[out_count][31:16], exp_mem[out_count][15:0]);
+            integer out_count = 0;
+            integer error_count = 0;
+            integer group_pos, first_pos, second_pos;
+            reg signed [`DATA_W:0] exp_re, exp_im;
+
+            // Find the two inputs paired for this output, then expect their halved sum in the first half of the group and halved difference in the second.
+            always @(negedge clk) begin
+                if (out_en) begin
+                    group_pos  = out_count % (2*DELAY);
+                    first_pos  = out_count - group_pos + (group_pos % DELAY);
+                    second_pos = first_pos + DELAY;
+                    if (group_pos < DELAY) begin
+                        exp_re = stim_re[first_pos] + stim_re[second_pos];
+                        exp_im = stim_im[first_pos] + stim_im[second_pos];
+                    end else begin
+                        exp_re = stim_re[first_pos] - stim_re[second_pos];
+                        exp_im = stim_im[first_pos] - stim_im[second_pos];
+                    end
+                    if (out_re !== exp_re[`DATA_W:1] || out_im !== exp_im[`DATA_W:1] ||
+                        out_idx !== out_count[`INDEX_W-1:0]) begin
+                        error_count = error_count + 1;
+                        if (error_count <= 5)
+                            $display("DELAY=%0d MISMATCH output %0d: got (%0d, %0d) idx %0d, expected (%0d, %0d) idx %0d",
+                                     DELAY, out_count, out_re, out_im, out_idx,
+                                     exp_re[`DATA_W:1], exp_im[`DATA_W:1], out_count[`INDEX_W-1:0]);
+                    end
+                    out_count = out_count + 1;
+                end
             end
-            out_count = out_count + 1;
         end
-    end
+    endgenerate
+
+    integer s;
+    integer seed = 7353;
+    integer total_errors;
 
     initial begin
-        if (!$value$plusargs("VEC_DIR=%s", vec_dir)) vec_dir = "vectors";
-        if (!$value$plusargs("N=%d", sample_count))  sample_count = 256;
-        if ($test$plusargs("WAVES")) begin
-            if (!$value$plusargs("VCD=%s", vcd_path)) vcd_path = "sim/tb_bf1.vcd";
-            $dumpfile(vcd_path);
-            $dumpvars(0, tb_bf1);
+        $dumpfile("sim/tb_bf1.vcd");
+        $dumpvars(0, tb_bf1);
+
+        // Frame 1 is all full-scale values to exercise the 17-bit sum and difference.
+        for (s = 0; s < SAMPLES; s = s + 1) begin
+            stim_re[s] = $random(seed);
+            stim_im[s] = $random(seed);
+            if (s >= `FFT_SIZE && s < 2*`FFT_SIZE) begin
+                stim_re[s] = (s % 3 == 0) ? 16'sh7fff : 16'sh8000;
+                stim_im[s] = (s % 5 == 0) ? 16'sh8000 : 16'sh7fff;
+            end
         end
 
-        $readmemh({vec_dir, "/bf1_in.hex"},  in_mem,  0, sample_count-1);
-        $readmemh({vec_dir, "/bf1_exp.hex"}, exp_mem, 0, sample_count-1);
+        repeat (4) @(negedge clk);
+        rst_n = 1'b1;
 
-        out_count   = 0;
-        error_count = 0;
-
-        repeat (4) @(posedge clk);
-        rst_n <= 1'b1;
-        @(posedge clk);
-
-        // Stimulus: one sample every 2 cycles, matching the 2 clk/sample core rate.
-        for (i = 0; i < sample_count; i = i + 1) begin
-            in_en <= 1'b1;
-            {in_re, in_im} <= in_mem[i];
-            in_idx <= i[`INDEX_W-1:0];
-            @(posedge clk);
-            in_en <= 1'b0;
-            @(posedge clk);
+        // One sample every two clocks, like in_deser, with an extra idle clock every ninth sample.
+        for (s = 0; s < SAMPLES; s = s + 1) begin
+            @(negedge clk);
+            in_en  = 1'b1;
+            in_re  = stim_re[s];
+            in_im  = stim_im[s];
+            in_idx = s[`INDEX_W-1:0];
+            @(negedge clk);
+            in_en  = 1'b0;
+            if (s % 9 == 4) @(negedge clk);
         end
+        repeat (4) @(negedge clk);
 
-        cycle_count = 0;
-        while (out_count < sample_count && cycle_count < TIMEOUT_CYCLES) begin
-            @(posedge clk);
-            cycle_count = cycle_count + 1;
-        end
+        // The last DELAY outputs stay in the delay line because no more input arrives to push them out.
+        total_errors = stage[0].error_count + stage[1].error_count + stage[2].error_count;
+        if (stage[0].out_count != SAMPLES - 32) total_errors = total_errors + 1;
+        if (stage[1].out_count != SAMPLES - 8)  total_errors = total_errors + 1;
+        if (stage[2].out_count != SAMPLES - 2)  total_errors = total_errors + 1;
+        $display("DELAY=32: %0d outputs, %0d errors", stage[0].out_count, stage[0].error_count);
+        $display("DELAY=8:  %0d outputs, %0d errors", stage[1].out_count, stage[1].error_count);
+        $display("DELAY=2:  %0d outputs, %0d errors", stage[2].out_count, stage[2].error_count);
 
-        if (out_count < sample_count) begin
-            $display("TIMEOUT: received %0d of %0d samples", out_count, sample_count);
-            error_count = error_count + 1;
-        end
-
-        if (error_count == 0)
-            $display("TEST PASSED: %0d samples", out_count);
+        if (total_errors == 0)
+            $display("TEST PASSED: %0d samples into each stage", SAMPLES);
         else
-            $display("TEST FAILED: %0d errors", error_count);
+            $display("TEST FAILED: %0d errors", total_errors);
         $finish;
     end
 

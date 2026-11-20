@@ -12,7 +12,6 @@
 | --- | --- |
 | `rtl/` | |
 | `tb/` | |
-| `model/` | |
 | `vectors/` | |
 | `sim/` | |
 | `syn/` | |
@@ -24,7 +23,7 @@
 
 ## Quick start
 
-<!-- Exact commands to clone, generate vectors, and run one testbench. -->
+<!-- Exact commands to clone and run one testbench. -->
 
 ```bash
 make help

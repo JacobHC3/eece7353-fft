@@ -4,10 +4,9 @@ TOP     ?= fft64_top
 VEC_DIR ?= vectors
 SIM_DIR := sim
 
-.PHONY: help sim waves lint vectors
+.PHONY: help sim waves lint
 
 help:
-	@echo "make vectors                 generate test vectors from model/fft_model.py"
 	@echo "make sim TB=tb_<block>       compile and run tb/tb_<block>.v against rtl/*.v"
 	@echo "make sim TB=... WAVES=1      same, and dump sim/tb_<block>.vcd"
 	@echo "make waves TB=tb_<block>     open the dump in GTKWave"
@@ -26,6 +25,3 @@ waves:
 
 lint:
 	verilator --lint-only -Wall -Irtl --top-module $(TOP) $(RTL)
-
-vectors:
-	python3 model/fft_model.py --out $(VEC_DIR)

@@ -1,0 +1,13 @@
+VCD info: dumpfile sim/tb_fft64_top.vcd opened for output.
+frame 0: max error  0.00 LSB at bin 0, SNR  156.2 dB
+frame 1: max error  0.00 LSB at bin 58, SNR  168.3 dB
+  frame 2 bin  5: got ( 16383,      0)  expected (  16383.9,       0.0)
+frame 2: max error  1.37 LSB at bin 61, SNR   73.7 dB
+  frame 3 bin 13: got (  8192,      0)  expected (   8192.0,       0.0)
+  frame 3 bin 51: got (  8192,      0)  expected (   8192.0,       0.0)
+frame 3: max error  1.42 LSB at bin 7, SNR   68.3 dB
+  frame 4 bin 32: got ( 16383,      0)  expected (  16384.0,       0.0)
+frame 4: max error  1.00 LSB at bin 32, SNR   84.3 dB
+frame 5: max error  2.91 LSB at bin 0, SNR   70.3 dB
+TEST PASSED: 6 frames within 4 LSB of DFT/64
+tb/tb_fft64_top.v:163: $finish called at 6410000 (1ps)
