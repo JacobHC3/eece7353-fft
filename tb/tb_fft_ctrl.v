@@ -29,11 +29,20 @@ module tb_fft_ctrl;
         $dumpfile("sim/tb_fft_ctrl.vcd");
         $dumpvars(0, tb_fft_ctrl);
 
+        // Startup sequence
         repeat (4) @(negedge clk);
         rst_n = 1'b1;
 
         for (k = 0; k < CYCLES; k = k + 1) begin
-            // Check the result of the previous rising edge.
+
+            // Updates the expected count based on the input conditions.
+            if (rst_n && in_valid) begin
+                expected_count = expected_count + 1;
+                if (expected_count % (2*`FFT_SIZE) == 0)
+                    wrap_count = wrap_count + 1;
+            end
+
+            // Check if count incremented after the previous rising edge.
             @(negedge clk);
             if (count !== expected_count[`CNT_W-1:0]) begin
                 error_count = error_count + 1;
@@ -48,16 +57,12 @@ module tb_fft_ctrl;
                 rst_n = 1'b1;
             end
 
-            // in_valid low on every fifth clock, count should hold.
+            // Set in_valid low on every fifth clock and the count should hold.
             in_valid = (k % 5 != 4);
 
-            if (rst_n && in_valid) begin
-                expected_count = expected_count + 1;
-                if (expected_count % (2*`FFT_SIZE) == 0)
-                    wrap_count = wrap_count + 1;
-            end
         end
 
+        // Stop driving data
         @(negedge clk);
         in_valid = 1'b0;
 
@@ -69,3 +74,4 @@ module tb_fft_ctrl;
     end
 
 endmodule
+

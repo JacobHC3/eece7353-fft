@@ -8,7 +8,7 @@ module tb_in_deser;
     reg rst_n = 1'b0;
     reg in_valid = 1'b0;
     reg [`DATA_W-1:0] in_data = {`DATA_W{1'b0}};
-    wire [`CNT_W-1:0] cnt;
+    wire [`CNT_W-1:0] count;
     wire out_en;
     wire [`DATA_W-1:0] out_re;
     wire [`DATA_W-1:0] out_im;
@@ -17,11 +17,12 @@ module tb_in_deser;
     // Clock: 5 ns period = 200 MHz
     always #2.5 clk = ~clk;
 
+    // in_deser uses the count LSB to tell real words from imaginary words, so the real controller drives it.
     fft_ctrl ctrl (
         .clk      (clk),
         .rst_n    (rst_n),
         .in_valid (in_valid),
-        .count    (cnt)
+        .count    (count)
     );
 
     in_deser dut (
@@ -29,7 +30,7 @@ module tb_in_deser;
         .rst_n    (rst_n),
         .in_valid (in_valid),
         .in_data  (in_data),
-        .cnt      (cnt),
+        .count    (count),
         .out_en   (out_en),
         .out_re   (out_re),
         .out_im   (out_im),
@@ -57,7 +58,7 @@ module tb_in_deser;
             received_count = received_count + 1;
         end
 
-        // out_en must be a single-clock pulse.
+        // Check if out_en is more than a single-clock pulse.
         if (out_en && prev_out_en) begin
             error_count = error_count + 1;
             $display("out_en HIGH FOR TWO CLOCKS at sample %0d", received_count);
@@ -72,6 +73,7 @@ module tb_in_deser;
         repeat (4) @(negedge clk);
         rst_n = 1'b1;
 
+        // Iterate and send the test samples, including occasional gaps.
         for (s = 0; s < SAMPLES; s = s + 1) begin
             // Real word.
             @(negedge clk);
@@ -98,6 +100,7 @@ module tb_in_deser;
 
         @(negedge clk);
         in_valid = 1'b0;
+        // Wait for the remaining samples to be processed.
         repeat (4) @(negedge clk);
 
         if (received_count != SAMPLES) begin

@@ -10,8 +10,9 @@ module fft64_top (
     output wire               out_sof
 );
 // Top level module connection wires
+
     // FFT control.
-    wire [`CNT_W-1:0] cnt;
+    wire [`CNT_W-1:0] count;
 
     // Input deserializer.
     wire                      deser_en;
@@ -68,7 +69,7 @@ module fft64_top (
         .clk      (clk),
         .rst_n    (rst_n),
         .in_valid (in_valid),
-        .cnt      (cnt)
+        .count      (count)
     );
 
     // Input deserializer instantiation.
@@ -77,7 +78,7 @@ module fft64_top (
         .rst_n    (rst_n),
         .in_valid (in_valid),
         .in_data  (in_data),
-        .cnt      (cnt),
+        .count      (count),
         .out_en   (deser_en),
         .out_re   (deser_re),
         .out_im   (deser_im),

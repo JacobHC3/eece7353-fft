@@ -5,7 +5,7 @@ module in_deser (
     input  wire                       rst_n,
     input  wire                       in_valid,
     input  wire        [`DATA_W-1:0]  in_data,
-    input  wire        [`CNT_W-1:0]   cnt,
+    input  wire        [`CNT_W-1:0]   count,
     output reg                       out_en,
     output reg  [`DATA_W-1:0]  out_re,
     output reg  [`DATA_W-1:0]  out_im,
@@ -21,11 +21,12 @@ module in_deser (
         end else begin
             out_en <= 1'b0;
             if (in_valid) begin
-                if (cnt[0] == 1'b0) begin
+                // Select the real or imaginary component based on the count LSB and send to output register.
+                if (count[0] == 1'b0) begin
                     out_re <= in_data;
                 end else begin
                     out_im <= in_data;
-                    out_idx <= cnt[`CNT_W-1:1];
+                    out_idx <= count[`CNT_W-1:1];
                     out_en <= 1'b1;
                 end
             end
