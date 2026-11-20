@@ -1,0 +1,3 @@
+VCD info: dumpfile sim/tb_cmult_w64.vcd opened for output.
+TEST PASSED: ROM 64 entries, 1024 products
+tb/tb_cmult_w64.v:150: $finish called at 11375000 (1ps)

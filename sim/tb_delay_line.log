@@ -1,0 +1,3 @@
+VCD info: dumpfile sim/tb_delay_line.vcd opened for output.
+TEST PASSED: DEPTH=4, 24 samples
+tb/tb_delay_line.v:71: $finish called at 225000 (1ps)

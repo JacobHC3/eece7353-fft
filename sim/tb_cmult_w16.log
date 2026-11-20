@@ -1,0 +1,4 @@
+VCD info: dumpfile sim/tb_cmult_w16.vcd opened for output.
+Exponent use: e0=448 e1=64 e2=128 e3=128 e4=64 e6=128 e9=64
+TEST PASSED: 1024 products
+tb/tb_cmult_w16.v:130: $finish called at 11315000 (1ps)

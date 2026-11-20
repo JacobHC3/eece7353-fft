@@ -1,0 +1,3 @@
+VCD info: dumpfile sim/tb_in_deser.vcd opened for output.
+TEST PASSED: 150 samples, index wrapped past 63
+tb/tb_in_deser.v:115: $finish called at 1800000 (1ps)

@@ -1,0 +1,3 @@
+VCD info: dumpfile sim/tb_reorder_buf.vcd opened for output.
+TEST PASSED: 6 frames in, 5 frames out in natural order
+tb/tb_reorder_buf.v:101: $finish called at 4090000 (1ps)

@@ -1,0 +1,6 @@
+VCD info: dumpfile sim/tb_bf1.vcd opened for output.
+DELAY=32: 288 outputs, 0 errors
+DELAY=8:  312 outputs, 0 errors
+DELAY=2:  318 outputs, 0 errors
+TEST PASSED: 320 samples into each stage
+tb/tb_bf1.v:125: $finish called at 3420000 (1ps)
