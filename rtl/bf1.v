@@ -33,7 +33,7 @@ module bf1
     wire signed [`DATA_W:0] sum_im  = fb_im + in_im ;
     wire signed [`DATA_W:0] diff_re = fb_re - in_re;
     wire signed [`DATA_W:0] diff_im = fb_im - in_im;
-    wire empty_lsbs = &{1'b0, sum_re[0], sum_im[0], diff_re[0], diff_im[0]};
+    wire unused_lsbs = &{1'b0, sum_re[0], sum_im[0], diff_re[0], diff_im[0]};
     
     // Delay line for the butterfly operation inputs concatenated real and imaginary parts.
     delay_line #(

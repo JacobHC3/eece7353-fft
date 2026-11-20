@@ -16,13 +16,6 @@ module cmult_w64 (
     wire signed [`DATA_W-1:0] tw_re;
     wire signed [`DATA_W-1:0] tw_im;
 
-    // Fetch twiddle factors
-    twiddle_rom_w64 u_rom (
-        .addr  (in_idx_r),
-        .tw_re (tw_re),
-        .tw_im (tw_im)
-    );
-
     // Pipeline registers for input and output data
     reg                       in_en_r;
     reg signed [`DATA_W-1:0]  in_re_r;
@@ -32,6 +25,13 @@ module cmult_w64 (
     reg signed [`DATA_W-1:0]  out_re_r;
     reg signed [`DATA_W-1:0]  out_im_r;
     reg        [`INDEX_W-1:0] out_idx_r;
+
+    // Fetch twiddle factors
+    twiddle_rom_w64 u_rom (
+        .addr  (in_idx_r),
+        .tw_re (tw_re),
+        .tw_im (tw_im)
+    );
 
     always @(posedge clk) begin
         if (!rst_n) begin

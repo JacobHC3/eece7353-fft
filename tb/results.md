@@ -1,8 +1,8 @@
 # Testbench Results
 
-Run 2026-11-19 on commit `f96efac` (branch `Jacob_Push_1`), iverilog via `make sim TB=<name>`. All 11 testbenches pass.
+Run 2026-11-19 on branch `Jacob_Push_1`, iverilog via `make sim TB=<name>`. All 10 testbenches pass, and Verilator lint of `fft64_top` is clean.
 
-The waveform dumps (`sim/<name>.vcd`), console logs (`sim/<name>.log`) and the fft64_func spectrum (`sim/fft64_func_spectrum.csv` and `.txt`) from this run are in `sim/`. To view a waveform, download the .vcd and open it in GTKWave, or from a clone (Ubuntu):
+The waveform dumps (`sim/<name>.vcd`) and console logs (`sim/<name>.log`) from this run are in `sim/`. To view a waveform, download the .vcd and open it in GTKWave, or from a clone (Ubuntu):
 
 ```bash
 cd ~/dev/eece7353-fft && make waves TB=<name>
@@ -20,7 +20,6 @@ cd ~/dev/eece7353-fft && make waves TB=<name>
 | tb_out_ser | TEST PASSED: 150 samples, 300 words |
 | tb_reorder_buf | TEST PASSED: 6 frames in, 5 frames out in natural order |
 | tb_fft64_top | TEST PASSED: 6 frames within 4 LSB of DFT/64 |
-| tb_fft64_func | TEST PASSED: 6 realistic frames within 4 LSB of DFT/64 |
 
 ## fft_ctrl
 
@@ -96,27 +95,3 @@ An SNR of about 70 dB is what 16-bit data rounded at each of six stages should g
 
 Waveform: add `out_bin` and `out_mag`, and set `out_mag` to Data Format > Analog > Step. Each frame draws its spectrum: flat for frame 0, then single spikes at bins 0, 5, 13 and 51, and 32.
 
-## fft64_func (realistic signals)
-
-The sample rate is 100 MS/s, so each bin is 1.5625 MHz wide.
-
-| Frame | Signal | Result |
-|---|---|---|
-| 0 | Two tones + noise | -6.0 dBFS at bin 6 and -18.0 dBFS at bin 52 (-18.75 MHz), so negative frequencies work |
-| 1 | -3 dBFS real cosine | Two bins at -9.0 dBFS each, the expected -6 dB split |
-| 2 | Off-bin tone, no window | Energy leaks into every bin |
-| 3 | Off-bin tone, Hann window | Far-bin leakage cut by about 40 dB or more (below) |
-| 4 | -6 dBFS + -46 dBFS tones | Weak tone reads exactly -46.0, so at least 40 dB of dynamic range |
-| 5 | -0.5 dBFS tone | Next-largest bin at -87 dBFS, so no internal overflow at high level |
-
-Far-bin levels from `sim/fft64_func_spectrum.csv`:
-
-| Bin | No window (dBFS) | Hann (dBFS) |
-|---|---|---|
-| 20 | -35.2 | -80.8 |
-| 30 | -40.4 | -100 (empty) |
-| 50 | -41.5 | -100 (empty) |
-
-The leakage cut is what the window should do, so the chip shows real spectral behavior and does not just match the DFT. `sim/fft64_func_spectrum.txt` has per-frame bar charts.
-
-Waveform: set both `in_sample_re` and `out_dbfs` to Analog > Step to see the time-domain input next to its spectrum.

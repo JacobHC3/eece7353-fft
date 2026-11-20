@@ -12,8 +12,3 @@ simv*
 ucli.key
 *.log
 !syn/**/*.log
-
-# Simulation results tracked for GitHub
-!sim/*.vcd
-!sim/*.log
-!sim/fft64_func_spectrum.*

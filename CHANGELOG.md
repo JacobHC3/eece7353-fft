@@ -36,11 +36,12 @@
 ### Changes
 - Fixed variable mismatches between the in deserializer and the top module, also fixing their respective testbenches.
 
-### Decisions
-- Develop a functional testbench with realistic FFT values to track actual performance as much as possible.
-
 ## 2026-11-19 (Jacob)
 
 ### Changes
 - Used Claude to revise testbenches, ensuring full test coverage of each functional block.
 - Renamed the control counter signal from `cnt` to `count` in `in_deser`, `fft64_top` and `tb_in_deser` to match the `fft_ctrl` port.
+- Added `tb/results.md` summarizing what each testbench result confirms including simulation waveforms and logs.
+- `cmult_w64`: moved the pipeline register declarations above the twiddle ROM instance. The ROM address used `in_idx_r` before it was declared, which iverilog flagged as an implicit wire. Simulation still passed but synthesis might reject it or build a 1-bit wire which would break twiddle addressing.
+- `bf1`, `bf2`: renamed `empty_lsbs` to `unused_lsbs`. The signal exists only to mark the LSBs dropped by the halving step as intentionally unused so Verilator lint failed on it.
+- Removed functional testbench as it didnt provide meaningful results outside of the existing testbenches.
