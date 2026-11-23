@@ -1,12 +1,5 @@
 # Testbench Results
 
-Run 2026-11-19 on branch `Jacob_Push_1`, iverilog via `make sim TB=<name>`. All 10 testbenches pass, and Verilator lint of `fft64_top` is clean.
-
-The waveform dumps (`sim/<name>.vcd`) and console logs (`sim/<name>.log`) from this run are in `sim/`. To view a waveform, download the .vcd and open it in GTKWave, or from a clone (Ubuntu):
-
-```bash
-cd ~/dev/eece7353-fft && make waves TB=<name>
-```
 
 | Testbench | Result |
 |---|---|
@@ -95,3 +88,29 @@ An SNR of about 70 dB is what 16-bit data rounded at each of six stages should g
 
 Waveform: add `out_bin` and `out_mag`, and set `out_mag` to Data Format > Analog > Step. Each frame draws its spectrum: flat for frame 0, then single spikes at bins 0, 5, 13 and 51, and 32.
 
+
+## Xcelium and gate-level results
+
+Run 2026-11-20 to 2026-11-22 with Xcelium 26.03, `tb_fft64_top` only. Logs are in `sim/xcelium_*.log`. The netlist is the Genus output from `syn/genus.tcl` with the OSU FreePDK45 `gscl45nm` cells; reports are in `syn/reports/`.
+
+| Run | Log | Result |
+|---|---|---|
+| RTL | `sim/xcelium_rtl.log` | TEST PASSED: 6 frames within 4 LSB of DFT/64 |
+| Gate-level, zero delay (`-nospecify`) | `sim/xcelium_gate_func.log` | TEST PASSED: 6 frames within 4 LSB of DFT/64 |
+| Gate-level, SDF delays at 200 MHz | `sim/xcelium_gate_sdf.log` | TEST PASSED: 6 frames within 4 LSB of DFT/64, 0 timing violations |
+
+All three runs report the same per-frame numbers:
+
+| Frame | Input | Max error (LSB) | SNR (dB) |
+|---|---|---|---|
+| 0 | Impulse | 0.00 | 156.2 |
+| 1 | DC | 0.00 | 168.3 |
+| 2 | Complex tone, bin 5 | 1.37 | 73.7 |
+| 3 | Real cosine, bin 13 | 1.42 | 68.3 |
+| 4 | Nyquist | 1.00 | 84.3 |
+| 5 | Random full scale | 2.91 | 70.3 |
+
+
+The SDF run annotates 99.96% of path delays and 100% of timing checks using `MAXIMUM` delays (`tb/sdf_annotate_fft64.v`). The warnings in its log are `SDFNL1` and `SDFNDP`: negative setup, hold, or delay values from the library that the simulator sets to 0, which makes the checks slightly stricter.
+
+The zero delay run used the first netlist (0.1 ns clock uncertainty). The SDF run used the final netlist (0.4 ns clock uncertainty), so it also covers the zero delay check for that netlist.

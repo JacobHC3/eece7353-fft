@@ -33,6 +33,27 @@ module cmult_w64 (
         .tw_im (tw_im)
     );
 
+    // Calculate products of complex multiplication
+    wire signed [31:0] prod_rr = in_re_r * tw_re;
+    wire signed [31:0] prod_ii = in_im_r * tw_im;
+    wire signed [31:0] prod_ri = in_re_r * tw_im;
+    wire signed [31:0] prod_ir = in_im_r * tw_re;
+
+    // Sum products to calculate complex multiplication results
+    wire signed [32:0] sum_re = prod_rr - prod_ii;
+    wire signed [32:0] sum_im = prod_ri + prod_ir;
+
+    // Round and saturate complex multiplication results
+    wire signed [32:0] rounded_re = sum_re + 33'sd16384;
+    wire signed [32:0] rounded_im = sum_im + 33'sd16384;
+    wire overflow_re = (rounded_re[32:30] != 3'b000) && (rounded_re[32:30] != 3'b111);
+    wire overflow_im = (rounded_im[32:30] != 3'b000) && (rounded_im[32:30] != 3'b111);
+    wire signed [`DATA_W-1:0] rounded_re_sat =
+        overflow_re ? (rounded_re[32] ? 16'sh8000 : 16'sh7fff) : rounded_re[30:15];
+    wire signed [`DATA_W-1:0] rounded_im_sat =
+        overflow_im ? (rounded_im[32] ? 16'sh8000 : 16'sh7fff) : rounded_im[30:15];
+    wire unused_round_lsbs = &{1'b0, rounded_re[14:0], rounded_im[14:0]};
+
     always @(posedge clk) begin
         if (!rst_n) begin
             in_en_r  <= 1'b0;
@@ -61,27 +82,6 @@ module cmult_w64 (
         end
     end
 
-    // Calculate products of complex multiplication
-    wire signed [31:0] prod_rr = in_re_r * tw_re;
-    wire signed [31:0] prod_ii = in_im_r * tw_im;
-    wire signed [31:0] prod_ri = in_re_r * tw_im;
-    wire signed [31:0] prod_ir = in_im_r * tw_re;
-
-    // Sum products to calculate complex multiplication results
-    wire signed [32:0] sum_re = prod_rr - prod_ii;
-    wire signed [32:0] sum_im = prod_ri + prod_ir;
-
-    // Round and saturate complex multiplication results
-    wire signed [32:0] rounded_re = sum_re + 33'sd16384;
-    wire signed [32:0] rounded_im = sum_im + 33'sd16384;
-    wire overflow_re = (rounded_re[32:30] != 3'b000) && (rounded_re[32:30] != 3'b111);
-    wire overflow_im = (rounded_im[32:30] != 3'b000) && (rounded_im[32:30] != 3'b111);
-    wire signed [`DATA_W-1:0] rounded_re_sat =
-        overflow_re ? (rounded_re[32] ? 16'sh8000 : 16'sh7fff) : rounded_re[30:15];
-    wire signed [`DATA_W-1:0] rounded_im_sat =
-        overflow_im ? (rounded_im[32] ? 16'sh8000 : 16'sh7fff) : rounded_im[30:15];
-    wire unused_round_lsbs = &{1'b0, rounded_re[14:0], rounded_im[14:0]};
-    
     // Assign output signals
     assign out_re = out_re_r;
     assign out_im = out_im_r;

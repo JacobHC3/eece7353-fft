@@ -17,28 +17,10 @@ module cmult_w16 (
     reg signed [`DATA_W-1:0]  in_re_r;
     reg signed [`DATA_W-1:0]  in_im_r;
     reg        [`INDEX_W-1:0] in_idx_r;
-
-    always @(posedge clk) begin
-        if (!rst_n) begin
-            in_en_r  <= 1'b0;
-            in_re_r  <= {`DATA_W{1'b0}};
-            in_im_r  <= {`DATA_W{1'b0}};
-            in_idx_r <= {`INDEX_W{1'b0}};
-            out_en_r  <= 1'b0;
-            out_re_r  <= {`DATA_W{1'b0}};
-            out_im_r  <= {`DATA_W{1'b0}};
-            out_idx_r <= {`INDEX_W{1'b0}};
-        end else begin
-            in_en_r  <= in_en;
-            in_re_r  <= in_re;
-            in_im_r  <= in_im;
-            in_idx_r <= in_idx;
-            out_en_r  <= in_en_r;
-            out_re_r  <= rounded_re_sat;
-            out_im_r  <= rounded_im_sat;
-            out_idx_r <= in_idx_r;
-        end
-    end
+    reg signed [`DATA_W-1:0] out_re_r;
+    reg signed [`DATA_W-1:0] out_im_r;
+    reg                       out_en_r;
+    reg        [`INDEX_W-1:0] out_idx_r;
 
     // Only 7 expoments are possible in groups of 16.
     wire [3:0] exponent = in_idx_r[1:0] * {in_idx_r[2], in_idx_r[3]};
@@ -77,12 +59,28 @@ module cmult_w16 (
         default: begin full_re = a_one;            full_im = b_one;            end
     endcase
 end
-    
-    reg signed [`DATA_W-1:0] out_re_r;
-    reg signed [`DATA_W-1:0] out_im_r;
-    reg                       out_en_r;
-    reg        [`INDEX_W-1:0] out_idx_r;
-    
+
+    always @(posedge clk) begin
+        if (!rst_n) begin
+            in_en_r  <= 1'b0;
+            in_re_r  <= {`DATA_W{1'b0}};
+            in_im_r  <= {`DATA_W{1'b0}};
+            in_idx_r <= {`INDEX_W{1'b0}};
+            out_en_r  <= 1'b0;
+            out_re_r  <= {`DATA_W{1'b0}};
+            out_im_r  <= {`DATA_W{1'b0}};
+            out_idx_r <= {`INDEX_W{1'b0}};
+        end else begin
+            in_en_r  <= in_en;
+            in_re_r  <= in_re;
+            in_im_r  <= in_im;
+            in_idx_r <= in_idx;
+            out_en_r  <= in_en_r;
+            out_re_r  <= rounded_re_sat;
+            out_im_r  <= rounded_im_sat;
+            out_idx_r <= in_idx_r;
+        end
+    end
 
     assign out_en  = out_en_r;
     assign out_re  = out_re_r;
