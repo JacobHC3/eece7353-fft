@@ -47,7 +47,7 @@
 - `cmult_w64`: moved the pipeline register declarations above the twiddle ROM instance. The ROM address used `in_idx_r` before it was declared, which iverilog flagged as an implicit wire. Simulation still passed but synthesis might reject it or build a 1-bit wire which would break twiddle addressing.
 - `bf1`, `bf2`: renamed `empty_lsbs` to `unused_lsbs`. The signal exists only to mark the LSBs dropped by the halving step as intentionally unused so Verilator lint failed on it.
 - Removed functional testbench as it didnt provide meaningful results outside of the existing testbenches.
-- `cmult_w16`, `cmult_w64`: moved the output register declarations and the clocked `always` block below the rounding and saturation logic so every signal is declared before it is used. Genus flagged these as used before declaration. No logic changed; Verilator lint is clean and the multiplier and top level testbenches still pass.
+- `cmult_w16`, `cmult_w64`: moved the output register declarations and the clocked `always` block below the rounding and saturation logic so every signal is declared before it is used. Genus flagged these as used before declaration. 
 
 ## Synthesis
 
@@ -57,10 +57,20 @@
 - Added `syn/genus.tcl` (Genus synthesis script) and `syn/fft64_top.sdc` (timing constraints).
 - First synthesis of `fft64_top` with the OSU FreePDK45 `gscl45nm` library: timing met at 5 ns (200 MHz) with +93 ps slack and no violating paths.
 - 26,870 cells (4,582 flip-flops), 99,773 um^2 cell area. Flip-flops are 36.6% of the area.
-- Power reported as 23.5 mW using Genus default switching activity, so treat it as a rough estimate.
-- Critical path runs through the x16 twiddle multiplier: a high fanout select from `in_idx_r` (167 loads) followed by a ripple carry adder chain.
+- Power reported as 23.5 mW using Genus default switching activity.
 
-#### Decisions
-- Constraints: 5 ns clock, 0.1 ns clock uncertainty, 0.5 ns input and output delay.
-- Cell area is about 2.7x the proposal estimate, which used Nangate cells. The OSU library has 31 cells and no compound adder cells. At 70% utilization the core is about 378 um square, inside the 200 to 500 um budget.
-- The 93 ps margin is pre-layout with ideal clock and no wire delay. If timing fails after place and route, buffer or pipeline the x16 twiddle select first.
+
+### 2026-11-22 (Jacob)
+
+#### Changes
+- RTL simulation of `tb_fft64_top` in Xcelium passes, matching the iverilog results.
+- Zero delay gate-level simulation of the synthesized netlist passes with the same per-frame errors as RTL (Netlist Checkoff).
+- First SDF gate-level simulation failed with 667 setup violations, mostly on the `u_tw64` and `u_tw16` multiplier output registers.
+- `syn/genus.tcl`: `write_sdf` now uses `-setuphold split -recrem split`.
+- `syn/fft64_top.sdc`: clock uncertainty raised from 0.1 ns to 0.4 ns.
+- Added `tb/sdf_annotate_fft64.v`, which loads the SDF with `MAXIMUM` delays without changing `tb_fft64_top.v`.
+- Re-synthesized: timing met at 5 ns with +38 ps slack after the 0.4 ns uncertainty (about 440 ps of real margin). Worst data path dropped from 4750 ps to 4505 ps. 26,910 cells, 99,840 um^2, 23.5 mW, all within 0.1% of the first run.
+- SDF gate-level simulation of the new netlist passes: 99.96% of path delays and 100% of timing checks annotated, 0 timing violations, same per-frame errors as RTL.
+- Added the final synthesis reports and log to `syn/reports/` and the three Xcelium logs to `sim/`.
+
+

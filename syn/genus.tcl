@@ -24,5 +24,5 @@ report_power  > out/power.rpt
 
 write_hdl > out/fft64_top_netlist.v
 write_sdc > out/fft64_top_syn.sdc
-write_sdf -timescale ns > out/fft64_top.sdf
+write_sdf -timescale ns -setuphold split -recrem split > out/fft64_top.sdf
 exit
