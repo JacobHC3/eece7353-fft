@@ -70,7 +70,70 @@
 - `syn/fft64_top.sdc`: clock uncertainty raised from 0.1 ns to 0.4 ns.
 - Added `tb/sdf_annotate_fft64.v`, which loads the SDF with `MAXIMUM` delays without changing `tb_fft64_top.v`.
 - Re-synthesized: timing met at 5 ns with +38 ps slack after the 0.4 ns uncertainty (about 440 ps of real margin). Worst data path dropped from 4750 ps to 4505 ps. 26,910 cells, 99,840 um^2, 23.5 mW, all within 0.1% of the first run.
-- SDF gate-level simulation of the new netlist passes: 99.96% of path delays and 100% of timing checks annotated, 0 timing violations, same per-frame errors as RTL.
 - Added the final synthesis reports and log to `syn/reports/` and the three Xcelium logs to `sim/`.
 
+### 2026-11-28 (Jacob)
 
+#### Changes
+- `syn/genus.tcl`: added `set_db auto_ungroup none` so Genus keeps the 12 submodules of `fft64_top` instead of flattening them. In the flat netlist about 13k of 22.6k cells had generic names with no block owner.
+
+#### Decisions
+- Keep the RTL hierarchy through synthesis so Innovus can place each block inside its own placement guide and the area report gives a per-block breakdown.
+- Cross-boundary optimization is lost which can impact timing results, reducing operational frequency.
+- Catalina will rerun the full flow on a separate branch with her split multiplier RTL, using the same `genus.tcl` and `innovus.tcl`, so the report can compare the two results with only the RTL changed.
+
+## Place and Route
+
+### 2026-11-23 (Jacob)
+
+#### Changes
+- Added `pnr/innovus.tcl` and `pnr/mmmc.tcl`: floorplan at 70% utilization, power ring and metal6 stripes, `place_opt_design`, `clock_opt_design`, hold fix, routing, post-route optimization, fillers, reports, netlist, SDF, and GDSII output.
+- Hold uncertainty overridden to 0.05 ns in P&R (the SDC 0.4 ns applies to both setup and hold) and on-chip variation analysis with CPPR enabled. Without it the hold fix raised density to 94%, routing left 16,507 DRC violations, and post-route optimization stopped with IMPOPT-6080.
+- Added `tb/sdf_annotate_fft64_pnr.v` for the post-route SDF simulation.
+
+#### Results
+- Setup and hold met at 200 MHz (+0.006 ns each), no DRC violations, connectivity clean.
+- 22,665 cells, 82,319 um^2 cell area, 65.0% density, die about 377 x 376 um, 49.9 mW with default activity.
+- The default `write_sdf` output annotated only 78.85% of path delays and failed simulation. `-edges check_edge` annotates 100% and passes with 0 timing violations, matching RTL.
+- Reports in `pnr/reports_flat/`, results in `pnr/results.md`, logs in `sim/xcelium_pnr_sdf_flat*.log`.
+
+### 2026-11-28 (Jacob), pins and guides
+
+#### Changes
+- `pnr/innovus.tcl`: pins placed with `editPin` and fixed. `in_valid` and `in_data[15:0]` on the East edge, `out_valid`, `out_sof` and `out_data[15:0]` on the West edge, on metal3 at 2 um spacing, MSB at the top. `clk` on the North edge and `rst_n` on the South edge, on metal2.
+- `pnr/innovus.tcl`: `setPlaceMode -placeIoPins false` so placement keeps the fixed pins.
+- `pnr/innovus.tcl`: one soft placement guide per block (`createGuide`), sized from the hierarchical synthesis area report and arranged along the data flow. `u_deser`, `u_ser` and `u_ctrl` are left unguided.
+- `pnr/innovus.tcl`: `write_sdf` now uses `-edges check_edge`. `tb/sdf_annotate_fft64_pnr.v` now reads `fft64_top_pnr.sdf`.
+
+#### Decisions
+- Use soft guides instead of fences, so the placer can move cells out of a guide if needed.
+
+
+### 2026-11-28 (Jacob), GDSII and Calibre
+
+#### Changes
+- Added `pnr/freepdk45_stream.map`: GDS layer numbers that match the FreePDK45 Calibre deck. 
+- Added `pnr/export_cells.sh` and `pnr/cells/gscl45nm_freepdk45.gds`: the 33 OSU cells streamed from their Virtuoso library with FreePDK45 layer numbers.
+- Added `pnr/stream_gds.tcl`: rewrites the GDS from the routed checkpoint without rerunning PNR.
+- `pnr/innovus.tcl`: `streamOut` uses the new map and cell GDS at 2000 units per um.
+- Added `pnr/calibre/` with DRC and LVS rule wrappers, `run_drc.sh`, `run_lvs.sh`, and `make_cells_lvs.sh`.
+
+#### Decisions
+- The routed design was not changed. Only the GDS was rewritten, so the previous results stand.
+
+### 2026-11-28 (Jacob), DRC fixes
+
+#### Changes
+- `syn/genus.tcl` and `pnr/innovus.tcl`: `NAND3X1` set to dont_use. Its layout fails Metal1.5 in DRC.
+- `pnr/innovus.tcl`: `specifyCellPad BUFX2 -left 1 -right 1`, and power ring spacing raised from 1 um to 1.5 um.
+- Earlier Calibre results moved to `pnr/calibre/drc_guided/` and `pnr/calibre/lvs_guided/`.
+
+## Repository
+
+### 2026-11-30 (Jacob)
+
+#### Changes
+- `syn/netlist/`: replaced the flat netlist and SDF with the final hierarchical netlist (no `NAND3X1`) used for P&R.
+- Removed reports, logs and Calibre results from earlier runs, the committed `sim/*.vcd` files, the empty `tb/tb_template.v`, and the empty `fpga/`, `references/`, `signoff/` and `vectors/` folders. Earlier runs are in commit `060367f`.
+- `Makefile`: default `TB` is now `tb_fft64_top`; removed the unused `VEC_DIR`.
+- Shortened `tb/results.md`, `syn/results.md` and `pnr/results.md` to final results plus a run history table.

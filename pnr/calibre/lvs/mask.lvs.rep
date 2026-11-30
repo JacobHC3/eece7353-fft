@@ -1,0 +1,372 @@
+
+
+
+                  ##################################################
+                  ##                                              ##
+                  ##         C A L I B R E    S Y S T E M         ##
+                  ##                                              ##
+                  ##             L V S   R E P O R T              ##
+                  ##                                              ##
+                  ##################################################
+
+
+
+REPORT FILE NAME:         mask.lvs.rep
+LAYOUT NAME:              mask.lvs.rep.sp ('fft64_top')
+SOURCE NAME:              fft64_top.sp ('fft64_top')
+RULE FILE:                lvs.rul
+RULE FILE TITLE:          LVS Rule File for FreePDK45
+CREATION TIME:            Sat Nov 28 17:35:59 2026
+CURRENT DIRECTORY:        /Users/Grad/jacobhc/VLSI_F26/fft/pnr/calibre/lvs
+USER NAME:                jacobhc
+CALIBRE VERSION:          v2019.4_28.13    Fri Nov 1 16:24:11 PDT 2019
+
+
+
+                               OVERALL COMPARISON RESULTS
+
+
+
+                         #       ###################       _   _   
+                        #        #                 #       *   *   
+                   #   #         #     CORRECT     #         |     
+                    # #          #                 #       \___/  
+                     #           ###################               
+
+
+  Warning:  Unbalanced smashed mosfets were matched.
+
+
+**************************************************************************************************************
+                                      CELL  SUMMARY
+**************************************************************************************************************
+
+  Result         Layout                        Source
+  -----------    -----------                   --------------
+  CORRECT        fft64_top                     fft64_top
+
+
+
+**************************************************************************************************************
+                                      LVS PARAMETERS
+**************************************************************************************************************
+
+
+o LVS Setup:
+
+   LVS COMPONENT TYPE PROPERTY            element
+   LVS COMPONENT SUBTYPE PROPERTY         model
+   // LVS PIN NAME PROPERTY
+   LVS POWER NAME                         "vdd" "VDD"
+   LVS GROUND NAME                        "gnd" "VSS" "GROUND"
+   LVS CELL SUPPLY                        NO
+   LVS RECOGNIZE GATES                    ALL
+   LVS IGNORE PORTS                       NO
+   LVS CHECK PORT NAMES                   NO
+   LVS IGNORE TRIVIAL NAMED PORTS         NO
+   LVS BUILTIN DEVICE PIN SWAP            YES
+   LVS ALL CAPACITOR PINS SWAPPABLE       NO
+   LVS DISCARD PINS BY DEVICE             NO
+   LVS SOFT SUBSTRATE PINS                NO
+   LVS INJECT LOGIC                       YES
+   LVS EXPAND UNBALANCED CELLS            YES
+   LVS FLATTEN INSIDE CELL                NO
+   LVS EXPAND SEED PROMOTIONS             NO
+   LVS PRESERVE PARAMETERIZED CELLS       NO
+   LVS GLOBALS ARE PORTS                  YES
+   LVS REVERSE WL                         NO
+   LVS SPICE PREFER PINS                  NO
+   LVS SPICE SLASH IS SPACE               YES
+   LVS SPICE ALLOW FLOATING PINS          YES
+   // LVS SPICE ALLOW INLINE PARAMETERS     
+   LVS SPICE ALLOW UNQUOTED STRINGS       NO
+   LVS SPICE CONDITIONAL LDD              NO
+   LVS SPICE CULL PRIMITIVE SUBCIRCUITS   NO
+   // LVS SPICE EXCLUDE CELL SOURCE
+   // LVS SPICE EXCLUDE CELL LAYOUT
+   LVS SPICE IMPLIED MOS AREA             NO
+   // LVS SPICE MULTIPLIER NAME
+   LVS SPICE OVERRIDE GLOBALS             NO
+   LVS SPICE REDEFINE PARAM               NO
+   LVS SPICE REPLICATE DEVICES            NO
+   LVS SPICE SCALE X PARAMETERS           NO
+   LVS SPICE STRICT WL                    NO
+   // LVS SPICE OPTION
+   LVS STRICT SUBTYPES                    NO
+   LVS EXACT SUBTYPES                     NO
+   LAYOUT CASE                            NO
+   SOURCE CASE                            NO
+   LVS COMPARE CASE                       NO
+   LVS DOWNCASE DEVICE                    NO
+   LVS REPORT MAXIMUM                     50
+   LVS PROPERTY RESOLUTION MAXIMUM        32
+   // LVS SIGNATURE MAXIMUM
+   // LVS FILTER UNUSED OPTION
+   LVS REPORT OPTION                      N
+   LVS REPORT UNITS                       YES
+   // LVS NON USER NAME PORT
+   // LVS NON USER NAME NET
+   // LVS NON USER NAME INSTANCE
+   // LVS IGNORE DEVICE PIN
+   // LVS PREFER NETS FILTER SOURCE
+   // LVS PREFER NETS FILTER LAYOUT
+   LVS PREFER PORT NETS                   NO
+
+   // Reduction
+
+   LVS REDUCE SERIES MOS                  YES
+   LVS REDUCE PARALLEL MOS                YES
+   LVS REDUCE SEMI SERIES MOS             YES
+   LVS REDUCE SPLIT GATES                 YES
+   LVS REDUCE PARALLEL BIPOLAR            YES
+   LVS REDUCE SERIES CAPACITORS           YES
+   LVS REDUCE PARALLEL CAPACITORS         YES
+   LVS REDUCE SERIES RESISTORS            YES
+   LVS REDUCE PARALLEL RESISTORS          YES
+   LVS REDUCE PARALLEL DIODES             YES
+   LVS REDUCTION PRIORITY                 PARALLEL
+   
+   LVS SHORT EQUIVALENT NODES             NO
+
+   // Trace Property
+
+   TRACE PROPERTY  mn(nmos_vtl)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_vtl)  w w 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_vtl)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_vtl)  w w 4e-09 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_vth)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_vth)  w w 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_vth)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_vth)  w w 4e-09 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_vtg)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_vtg)  w w 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_vtg)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_vtg)  w w 4e-09 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_thkox)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mn(nmos_thkox)  w w 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_thkox)  l l 4e-09 ABSOLUTE
+   TRACE PROPERTY  mp(pmos_thkox)  w w 4e-09 ABSOLUTE
+
+
+
+                   CELL COMPARISON RESULTS ( TOP LEVEL )
+
+
+
+                         #       ###################       _   _   
+                        #        #                 #       *   *   
+                   #   #         #     CORRECT     #         |     
+                    # #          #                 #       \___/  
+                     #           ###################               
+
+
+  Warning:  Unbalanced smashed mosfets were matched.
+
+LAYOUT CELL NAME:         fft64_top
+SOURCE CELL NAME:         fft64_top
+
+--------------------------------------------------------------------------------------------------------------
+
+INITIAL NUMBERS OF OBJECTS
+--------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:             39        39
+
+ Nets:          128761    128767    *
+
+ Instances:     119470    119443    *    MN (4 pins)
+                119475    119998    *    MP (4 pins)
+                ------    ------
+ Total Inst:    238945    239441
+
+
+NUMBERS OF OBJECTS AFTER TRANSFORMATION
+---------------------------------------
+
+                Layout    Source         Component Type
+                ------    ------         --------------
+ Ports:             39        39
+
+ Nets:           48896     48896
+
+ Instances:         97        97         MN (4 pins)
+                  3287      3287         MP (4 pins)
+                  4500      4500         SPDW_2_1 (4 pins)
+                  1207      1207         SPDW_3_1 (5 pins)
+                  1310      1310         SPUP_2_1 (4 pins)
+                  1822      1822         SPUP_2_2 (5 pins)
+                  1207      1207         SPUP_3_1 (5 pins)
+                 23412     23412         _invv (4 pins)
+                   411       411         _invx2v (4 pins)
+                     1         1         _invx3v (4 pins)
+                   664       664         _invx4v (4 pins)
+                  3713      3713         _nand2v (5 pins)
+                   848       848         _nor2v (5 pins)
+                   185       185         _nor3v (6 pins)
+                  1208      1208         _sdw3v (5 pins)
+                 28897     28897         _smn2v (4 pins)
+                 28443     28443         _smp2v (4 pins)
+                  1208      1208         _sup3v (5 pins)
+                     9         9         _xnor2v (5 pins)
+                    25        25         _xnori2v (5 pins)
+                    11        11         _xor2v (5 pins)
+                ------    ------
+ Total Inst:    102465    102465
+
+
+       * = Number of objects in layout different from number in source.
+
+
+
+**************************************************************************************************************
+                               INFORMATION AND WARNINGS
+**************************************************************************************************************
+
+
+                  Matched    Matched    Unmatched    Unmatched    Component
+                   Layout     Source       Layout       Source    Type
+                  -------    -------    ---------    ---------    ---------
+   Ports:              39         39            0            0
+
+   Nets:            48896      48896            0            0
+
+   Instances:          97         97            0            0    MN(NMOS_VTL)
+                     3287       3287            0            0    MP(PMOS_VTL)
+                     4500       4500            0            0    SPDW_2_1
+                     1207       1207            0            0    SPDW_3_1
+                     1310       1310            0            0    SPUP_2_1
+                     1822       1822            0            0    SPUP_2_2
+                     1207       1207            0            0    SPUP_3_1
+                    23412      23412            0            0    _invv
+                      411        411            0            0    _invx2v
+                        1          1            0            0    _invx3v
+                      664        664            0            0    _invx4v
+                     3713       3713            0            0    _nand2v
+                      848        848            0            0    _nor2v
+                      185        185            0            0    _nor3v
+                     1208       1208            0            0    _sdw3v
+                    28897      28897            0            0    _smn2v
+                    28443      28443            0            0    _smp2v
+                     1208       1208            0            0    _sup3v
+                        9          9            0            0    _xnor2v
+                       25         25            0            0    _xnori2v
+                       11         11            0            0    _xor2v
+                  -------    -------    ---------    ---------
+   Total Inst:     102465     102465            0            0
+
+
+o Statistics:
+
+   11043 layout mos transistors were reduced to 5514.  16 connecting nets were deleted.
+     5513 mos transistors were deleted by parallel reduction.
+     16 mos transistors and 16 connecting nets were deleted by series reduction.
+   12030 source mos transistors were reduced to 6005.  16 connecting nets were deleted.
+     6009 mos transistors were deleted by parallel reduction.
+     16 mos transistors and 16 connecting nets were deleted by series reduction.
+
+   6 source nets had all their pins removed and were deleted.
+
+
+o Initial Correspondence Points:
+
+   Ports:        vdd gnd CLK OUT_DATA[0] OUT_DATA[1] IN_DATA[1] RST_N OUT_DATA[3] OUT_DATA[4]
+                 OUT_DATA[5] OUT_DATA[6] OUT_DATA[7] OUT_DATA[8] OUT_DATA[9] OUT_DATA[10]
+                 OUT_DATA[11] OUT_DATA[12] OUT_DATA[13] OUT_DATA[14] OUT_DATA[15] OUT_SOF
+                 OUT_VALID IN_DATA[3] IN_DATA[4] IN_DATA[5] IN_DATA[6] IN_DATA[7] IN_DATA[8]
+                 IN_DATA[9] IN_DATA[10] IN_DATA[11] IN_DATA[12] IN_DATA[13] IN_DATA[14]
+                 IN_DATA[15] IN_VALID OUT_DATA[2] IN_DATA[0] IN_DATA[2]
+
+
+o Matched Mosfets Which Have Been Unequally Reduced:
+
+       X5/X13474/M5(277.850,112.132)                             Xu_tw64/Xu_rom/Xg3411/M5
+       ** missing smashed mosfet **                              Xu_tw64/Xu_rom/Xg3411/M4
+
+       X5/X13474/M4(277.660,112.132)                             Xu_tw64/Xu_rom/Xg3411/M3
+       ** missing smashed mosfet **                              Xu_tw64/Xu_rom/Xg3411/M2
+
+       X5/X13474/M3(277.470,112.132)                             Xu_tw64/Xu_rom/Xg3411/M1
+       ** missing smashed mosfet **                              Xu_tw64/Xu_rom/Xg3411/M0
+
+       X5/X13472/M5(275.950,115.487)                             Xu_tw64/Xu_rom/Xg3464/M5
+       ** missing smashed mosfet **                              Xu_tw64/Xu_rom/Xg3464/M4
+
+       X5/X13472/M4(275.760,115.487)                             Xu_tw64/Xu_rom/Xg3464/M3
+       ** missing smashed mosfet **                              Xu_tw64/Xu_rom/Xg3464/M2
+
+       X5/X13472/M3(275.570,115.487)                             Xu_tw64/Xu_rom/Xg3464/M1
+       ** missing smashed mosfet **                              Xu_tw64/Xu_rom/Xg3464/M0
+
+       X3/X12422/M5(104.570,186.232)                             Xu_reorder/Xg6917__5107/M5
+       ** missing smashed mosfet **                              Xu_reorder/Xg6917__5107/M4
+
+       X3/X12422/M4(104.380,186.232)                             Xu_reorder/Xg6917__5107/M3
+       ** missing smashed mosfet **                              Xu_reorder/Xg6917__5107/M2
+
+       X3/X12422/M3(104.190,186.232)                             Xu_reorder/Xg6917__5107/M1
+       ** missing smashed mosfet **                              Xu_reorder/Xg6917__5107/M0
+
+       X3/X12426/M4(137.060,186.232)                             Xu_reorder/Xg6920__8428/M3
+       ** missing smashed mosfet **                              Xu_reorder/Xg6920__8428/M2
+
+       X3/X12426/M3(136.870,186.232)                             Xu_reorder/Xg6920__8428/M1
+       ** missing smashed mosfet **                              Xu_reorder/Xg6920__8428/M0
+
+       X3/X12426/M5(137.250,186.232)                             Xu_reorder/Xg6920__8428/M5
+       ** missing smashed mosfet **                              Xu_reorder/Xg6920__8428/M4
+
+       X5/X13468/M5(272.530,107.192)                             Xu_tw64/Xu_rom/Xg3374/M5
+       ** missing smashed mosfet **                              Xu_tw64/Xu_rom/Xg3374/M4
+
+       X5/X13468/M4(272.340,107.192)                             Xu_tw64/Xu_rom/Xg3374/M3
+       ** missing smashed mosfet **                              Xu_tw64/Xu_rom/Xg3374/M2
+
+       X5/X13468/M3(272.150,107.192)                             Xu_tw64/Xu_rom/Xg3374/M1
+       ** missing smashed mosfet **                              Xu_tw64/Xu_rom/Xg3374/M0
+
+       X5/X13470/M5(274.810,117.073)                             Xu_tw64/Xu_rom/Xg3842/M5
+       ** missing smashed mosfet **                              Xu_tw64/Xu_rom/Xg3842/M4
+
+       X5/X13470/M4(274.620,117.073)                             Xu_tw64/Xu_rom/Xg3842/M3
+       ** missing smashed mosfet **                              Xu_tw64/Xu_rom/Xg3842/M2
+
+       X5/X13470/M3(274.430,117.073)                             Xu_tw64/Xu_rom/Xg3842/M1
+       ** missing smashed mosfet **                              Xu_tw64/Xu_rom/Xg3842/M0
+
+       X3/X12425/M5(115.970,181.292)                             Xu_reorder/Xg7026__6417/M5
+       ** missing smashed mosfet **                              Xu_reorder/Xg7026__6417/M4
+
+       X3/X12425/M4(115.780,181.292)                             Xu_reorder/Xg7026__6417/M3
+       ** missing smashed mosfet **                              Xu_reorder/Xg7026__6417/M2
+
+       X3/X12425/M3(115.590,181.292)                             Xu_reorder/Xg7026__6417/M1
+       ** missing smashed mosfet **                              Xu_reorder/Xg7026__6417/M0
+
+       X1/X12551/M5(164.230,285.033)                             Xu_reorder/Xg6960__5115/M5
+       ** missing smashed mosfet **                              Xu_reorder/Xg6960__5115/M4
+
+       X1/X12551/M4(164.040,285.033)                             Xu_reorder/Xg6960__5115/M3
+       ** missing smashed mosfet **                              Xu_reorder/Xg6960__5115/M2
+
+       X1/X12551/M3(163.850,285.033)                             Xu_reorder/Xg6960__5115/M1
+       ** missing smashed mosfet **                              Xu_reorder/Xg6960__5115/M0
+
+       X4/X12457/M5(77.210,171.412)                              Xu_reorder/Xg6980__1617/M5
+       ** missing smashed mosfet **                              Xu_reorder/Xg6980__1617/M4
+
+       X4/X12457/M4(77.020,171.412)                              Xu_reorder/Xg6980__1617/M3
+       ** missing smashed mosfet **                              Xu_reorder/Xg6980__1617/M2
+
+       X4/X12457/M3(76.830,171.412)                              Xu_reorder/Xg6980__1617/M1
+       ** missing smashed mosfet **                              Xu_reorder/Xg6980__1617/M0
+
+
+
+**************************************************************************************************************
+                                         SUMMARY
+**************************************************************************************************************
+
+Total CPU Time:      2 sec
+Total Elapsed Time:  2 sec

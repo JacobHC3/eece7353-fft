@@ -1,7 +1,6 @@
 RTL     := $(wildcard rtl/*.v)
-TB      ?= tb_template
+TB      ?= tb_fft64_top
 TOP     ?= fft64_top
-VEC_DIR ?= vectors
 SIM_DIR := sim
 
 .PHONY: help sim waves lint
@@ -17,7 +16,7 @@ $(SIM_DIR):
 
 sim: | $(SIM_DIR)
 	iverilog -g2005 -Wall -I rtl -o $(SIM_DIR)/$(TB).vvp tb/$(TB).v $(RTL)
-	vvp -n $(SIM_DIR)/$(TB).vvp +VEC_DIR=$(VEC_DIR) $(if $(WAVES),+WAVES +VCD=$(SIM_DIR)/$(TB).vcd) | tee $(SIM_DIR)/$(TB).log
+	vvp -n $(SIM_DIR)/$(TB).vvp $(if $(WAVES),+WAVES +VCD=$(SIM_DIR)/$(TB).vcd) | tee $(SIM_DIR)/$(TB).log
 	@grep -q "TEST PASSED" $(SIM_DIR)/$(TB).log
 
 waves:
