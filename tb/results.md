@@ -1,5 +1,6 @@
 # Testbench Results
 
+RTL testbenches run with iverilog (`make sim TB=<tb>`). Logs are in `sim/tb_*.log`. Gate-level and post-route results are in `syn/results.md` and `pnr/results.md`.
 
 | Testbench | Result |
 |---|---|
@@ -16,21 +17,15 @@
 
 ## fft_ctrl
 
-"500 clocks, 2 wraps past 127": the counter counts input words (2 per sample), so a 64-sample frame is 128 words and `count` must go 127 to 0. Two wraps prove it rolls over on its own.
-
-Waveform: `in_valid` and `count` (decimal). `count` stays flat on every clock where `in_valid` is low. Near 2.02 us, `rst_n` drops for two clocks and `count` returns to 0.
+A frame is 128 words (2 per sample), so `count` runs 127 to 0. Two wraps show it rolls over. `count` holds while `in_valid` is low and returns to 0 on reset.
 
 ## delay_line
 
-"DEPTH=4, 24 samples": `din` counts 1, 2, 3 and so on, and `dout` shows the same sequence 4 enabled clocks later.
-
-Waveform: `dout` lags `din` by 4 enabled clocks. Wherever `en` is low, `dout` holds its value instead of shifting.
+`dout` repeats `din` 4 enabled clocks later and holds while `en` is low.
 
 ## in_deser
 
-"150 samples, index wrapped past 63": each sample is sent as a real word `1000+s` and an imaginary word `8000+s`. Every sample arrived paired correctly, even with idle clocks inserted between and inside samples. This works because `count` holds during gaps, so its LSB always marks real versus imaginary correctly.
-
-Waveform: `out_en` is a one-clock pulse after each imaginary word. `out_re`/`out_im` (hex) step `1000`/`8000`, `1001`/`8001`, and so on, and `out_idx` wraps 63 to 0.
+Each sample is sent as real word `1000+s` and imaginary word `8000+s`. Every sample arrived correctly paired, including with idle clocks between and inside samples.
 
 ## bf1 and bf2
 
@@ -43,63 +38,27 @@ Waveform: `out_en` is a one-clock pulse after each imaginary word. `out_re`/`out
 | bf2 | 4 | 316 | 0 |
 | bf2 | 1 | 319 | 0 |
 
-Each output count is exactly 320 minus DELAY. That proves the butterfly runs DELAY samples behind its input and drops nothing; the last DELAY results are still in the delay line when input stops. Zero errors means every output equals the halved sum or difference, including the full-scale frame, which would wrap around without the 17th bit.
-
-bf2 also passes its -j rotation cases, including -32768. Negating -32768 needs a 17th bit, so this checks that the rotation does not wrap.
-
-Waveform: expand `tb_bf1.stage[0].dut`. `out_en` stays low for the first 32 samples, then follows `in_en`, and `out_idx` counts up without gaps.
+Each output count is 320 minus DELAY, so nothing is dropped. The full-scale frame and the bf2 -j rotation of -32768 both pass, which checks the 17th bit.
 
 ## cmult_w16
 
-"Exponent use: e0=448 e1=64 e2=128 e3=128 e4=64 e6=128 e9=64": a 16-point radix-2^2 multiplier only uses the exponents {0, 1, 2, 3, 4, 6, 9}, and all seven were exercised. e0 is 448 = 7/16 of 1024, because 7 of every 16 positions use W^0. With 1024 products and zero errors, every twiddle was checked with rounding and saturation.
-
-Waveform: `out_en` lags `in_en` by 2 clocks (10 ns). The testbench flags any other delay.
+All seven exponents a 16-point radix-2^2 stage uses (0, 1, 2, 3, 4, 6, 9) were exercised. Output lags input by 2 clocks.
 
 ## cmult_w64
 
-"ROM 64 entries, 1024 products": all 64 ROM addresses were checked directly against cos/sin, then all products were checked the same way as in cmult_w16.
+All 64 ROM entries checked against cos/sin, then 1024 products.
 
 ## out_ser
 
-"150 samples, 300 words": exactly two words per input means nothing was dropped or duplicated.
-
-Waveform: `out_valid` is high for two consecutive clocks per `in_en`. `out_data` shows `1000+s` then `8000+s`, and `out_sof` pulses only on the real word of samples 0, 64 and 128. The junk values (`abcd`/`dcba`) on the inputs while `in_en` is low never appear on the output.
+Two output words per input sample. `out_sof` pulses only on the real word of samples 0, 64 and 128.
 
 ## reorder_buf
 
-"6 frames in, 5 frames out in natural order": the buffer holds one frame while it receives the next, so frame 0 produces no output and five full frames come out one frame late.
+The buffer holds one frame while it receives the next, so 6 frames in give 5 frames out, in natural order, one frame late.
 
-Waveform: view `in_re` and `out_re` in hex. Bits 7:0 of `in_re` follow bit-reversed order (0, 32, 16, 48, ...), while bits 7:0 of `out_re` count 00 to 3F. The top byte is the frame number, so frame f comes out while frame f+1 goes in.
+## fft64_top
 
-## fft64_top (full chip)
-
-Each frame is checked against a direct DFT divided by 64 (the chip's 1/64 scaling).
-
-| Frame | Input | Result | Why it matters |
-|---|---|---|---|
-| 0 | Impulse | 0.00 LSB error | Flat spectrum of 256 in every bin, so all 64 bins are routed correctly |
-| 1 | DC | 0.00 LSB | All energy lands in bin 0 |
-| 2 | Tone at bin 5 | 16383 vs 16383.9 | Single peak in the right bin |
-| 3 | Real cosine at bin 13 | 8192 in bins 13 and 51 | Matches the mirror-image pair a real input should produce |
-| 4 | Alternating +/-, the highest frequency | Bin 32 | Highest bin works |
-| 5 | Random full scale | 2.91 LSB, 70 dB SNR | Worst case is still under the 4 LSB limit |
-
-An SNR of about 70 dB is what 16-bit data rounded at each of six stages should give. Frames 0 and 1 are exact because their values never need rounding. The input had an idle clock after every eleventh word, so this also proves the whole pipeline stalls cleanly.
-
-Waveform: add `out_bin` and `out_mag`, and set `out_mag` to Data Format > Analog > Step. Each frame draws its spectrum: flat for frame 0, then single spikes at bins 0, 5, 13 and 51, and 32.
-
-
-## Xcelium and gate-level results
-
-Run 2026-11-20 to 2026-11-22 with Xcelium 26.03, `tb_fft64_top` only. Logs are in `sim/xcelium_*.log`. The netlist is the Genus output from `syn/genus.tcl` with the OSU FreePDK45 `gscl45nm` cells; reports are in `syn/reports/`.
-
-| Run | Log | Result |
-|---|---|---|
-| RTL | `sim/xcelium_rtl.log` | TEST PASSED: 6 frames within 4 LSB of DFT/64 |
-| Gate-level, zero delay (`-nospecify`) | `sim/xcelium_gate_func.log` | TEST PASSED: 6 frames within 4 LSB of DFT/64 |
-| Gate-level, SDF delays at 200 MHz | `sim/xcelium_gate_sdf.log` | TEST PASSED: 6 frames within 4 LSB of DFT/64, 0 timing violations |
-
-All three runs report the same per-frame numbers:
+Each frame is checked against a direct DFT divided by 64.
 
 | Frame | Input | Max error (LSB) | SNR (dB) |
 |---|---|---|---|
@@ -110,7 +69,4 @@ All three runs report the same per-frame numbers:
 | 4 | Nyquist | 1.00 | 84.3 |
 | 5 | Random full scale | 2.91 | 70.3 |
 
-
-The SDF run annotates 99.96% of path delays and 100% of timing checks using `MAXIMUM` delays (`tb/sdf_annotate_fft64.v`). The warnings in its log are `SDFNL1` and `SDFNDP`: negative setup, hold, or delay values from the library that the simulator sets to 0, which makes the checks slightly stricter.
-
-The zero delay run used the first netlist (0.1 ns clock uncertainty). The SDF run used the final netlist (0.4 ns clock uncertainty), so it also covers the zero delay check for that netlist.
+The input has an idle clock after every eleventh word, so this also checks pipeline stalls. The same test passes in Xcelium 26.03 (`sim/xcelium_rtl.log`) with identical numbers.

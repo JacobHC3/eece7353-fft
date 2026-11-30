@@ -1,7 +1,0 @@
-LAYOUT PATH "../../out/fft64_top.gds"
-LAYOUT PRIMARY "fft64_top"
-LAYOUT SYSTEM GDSII
-DRC RESULTS DATABASE "fft64_top.drc.results" ASCII
-DRC SUMMARY REPORT "fft64_top.drc.summary"
-DRC MAXIMUM RESULTS 1000
-INCLUDE "/ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/ncsu_basekit/techfile/calibre/calibreDRC.rul"

@@ -1,9 +1,0 @@
-LAYOUT PATH "../../out/fft64_top.gds"
-LAYOUT PRIMARY "fft64_top"
-LAYOUT SYSTEM GDSII
-SOURCE PATH "fft64_top.sp"
-SOURCE PRIMARY "fft64_top"
-SOURCE SYSTEM SPICE
-LVS POWER NAME vdd
-LVS GROUND NAME gnd
-INCLUDE "/ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/ncsu_basekit/techfile/calibre/calibreLVS.rul"
