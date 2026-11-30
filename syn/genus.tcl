@@ -6,11 +6,14 @@ set_db init_lib_search_path $LIB_DIR
 set_db init_hdl_search_path $RTL_DIR
 
 read_libs gscl45nm.lib
+# NAND3X1 layout fails FreePDK45 DRC rule Metal1.5
+set_db [get_db lib_cells */NAND3X1] .dont_use true
 read_hdl [glob $RTL_DIR/*.v]
 elaborate $DESIGN
 check_design -unresolved > out/check_design.rpt
 
 read_sdc fft64_top.sdc
+set_db auto_ungroup none
 
 syn_generic
 syn_map

@@ -1,0 +1,1013 @@
+xrun: 26.03-s007: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun	26.03-s007: Started on Nov 23, 2026 at 21:16:35 EST
+xrun
+	-access +rwc
+	-timescale 1ns/1ps
+	+incdir+../rtl
+	../tb/tb_fft64_top.v
+	../tb/sdf_annotate_fft64_pnr.v
+	../pnr/out/fft64_top_pnr.v
+	/ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v
+	-top tb_fft64_top
+	-top sdf_annotate_fft64_pnr
+	-l xrun_pnr_sdf.log
+file: ../tb/sdf_annotate_fft64_pnr.v
+	module worklib.sdf_annotate_fft64_pnr:v
+		errors: 0, warnings: 0
+file: ../pnr/out/fft64_top_pnr.v
+	module worklib.twiddle_rom_w64:v
+		errors: 0, warnings: 0
+	module worklib.fft64_top:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		worklib.tb_fft64_top:v (module)
+		worklib.sdf_annotate_fft64_pnr:v (module)
+	Reading SDF file from location "../pnr/out/fft64_top_pnr.sdf"
+	Writing compiled SDF file to "fft64_top_pnr.sdf.X".
+	Annotating SDF timing data:
+		Compiled SDF file:     fft64_top_pnr.sdf.X
+		Log file:              sdf_annotate_pnr.log
+		Backannotation scope:  tb_fft64_top.dut
+		Configuration file:    
+		MTM control:           MAXIMUM
+		Scale factors:         
+		Scale type:            
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_461_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 52651>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_461_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 52652>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_461_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 52653>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_461_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 52654>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_450_0 of module XNOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 52760>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_450_0 of module XNOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 52761>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_450_0 of module XNOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 52762>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_450_0 of module XNOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 52763>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_440_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54192>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_440_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54193>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_440_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54194>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_440_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54195>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 54228>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 54328>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 54338>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_420_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54370>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_420_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54371>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_420_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54372>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_420_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54373>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_411_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54450>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_411_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54451>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_411_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54452>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_411_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54453>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 54498>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_402_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54530>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_402_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54531>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_402_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54532>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_402_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54533>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_393_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54610>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_393_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54611>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_393_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54612>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_393_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54613>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_381_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54724>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_381_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54725>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_381_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54726>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_381_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54727>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_365_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54870>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_365_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54871>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_365_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54872>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_365_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54873>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_356_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54950>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_356_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54951>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_356_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54952>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_356_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 54953>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_347_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55030>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_347_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55031>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_347_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55032>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_347_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55033>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_338_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55110>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_338_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55111>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_338_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55112>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_338_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55113>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 55344>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.FE_RC_303_0 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 55367>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.FE_RC_303_0 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 55368>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_293_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55423>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_293_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55424>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_293_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55425>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_293_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55426>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.FE_RC_278_0 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 55537>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.FE_RC_278_0 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 55538>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_258_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55667>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_258_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55668>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_258_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55669>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_258_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55670>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_249_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55747>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_249_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55748>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_249_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55749>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_249_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55750>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_240_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55827>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_240_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55828>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_240_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55829>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_240_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55830>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_231_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55907>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_231_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55908>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_231_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55909>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_231_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 55910>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 55955>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_220_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56009>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_220_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56010>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_220_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56011>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_220_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56012>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_205_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56111>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_205_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56112>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_205_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56113>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_205_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56114>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.FE_RC_193_0 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 56203>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.FE_RC_193_0 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 56204>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_182_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56293>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_182_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56294>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_182_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56295>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_182_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56296>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 56363>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 56394>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_162_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56479>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_162_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56480>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_162_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56481>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_162_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56482>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_154_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56549>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_154_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56550>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_154_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56551>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_154_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56552>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_145_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56639>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_145_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56640>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_145_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56641>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_145_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56642>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_136_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56729>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_136_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56730>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_136_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56731>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_136_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56732>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 56777>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_125_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56841>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_125_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56842>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_125_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56843>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_125_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56844>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_109_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56963>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_109_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56964>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_109_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56965>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_109_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 56966>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_99_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57063>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_99_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57064>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_99_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57065>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_99_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57066>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_90_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57153>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_90_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57154>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_90_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57155>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_90_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57156>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 57201>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_80_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57253>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_80_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57254>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_80_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57255>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_80_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57256>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_62_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57441>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_62_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57442>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_62_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57443>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_62_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57444>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_52_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57541>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_52_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57542>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_52_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57543>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_52_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57544>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_43_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57631>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_43_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57632>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_43_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57633>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_43_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57634>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_34_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57711>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_34_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57712>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_34_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57713>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_34_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 57714>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) Y) of instance tb_fft64_top.dut.FE_RC_23_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 65283>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) Y) of instance tb_fft64_top.dut.FE_RC_23_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 65284>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) Y) of instance tb_fft64_top.dut.FE_RC_23_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 65285>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) Y) of instance tb_fft64_top.dut.FE_RC_23_0 of module XOR2X1 <../pnr/out/fft64_top_pnr.sdf, line 65286>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 65849>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 69345>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 69556>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 69813>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 70270>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 70359>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 70425>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 70460>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 71019>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 71043>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.u_tw64_u_rom.g5679 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 71056>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.u_tw64_u_rom.g5679 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 71057>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 71945>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 72013>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.u_tw64_u_rom.g5857 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 72159>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.u_tw64_u_rom.g5857 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 72160>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 72182>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.u_st4_out_en_r_reg of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 72433>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.u_tw16_in_en_r_reg of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 72451>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_tw16_in_idx_r_reg[0]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 72469>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_tw16_in_idx_r_reg[1]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 72487>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_tw16_in_idx_r_reg[2]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 72505>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_tw16_in_idx_r_reg[3]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 72523>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_tw16_in_idx_r_reg[4]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 72541>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_tw16_in_idx_r_reg[5]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 72559>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge A) YS) of instance tb_fft64_top.dut.g46865 of module HAX1 <../pnr/out/fft64_top_pnr.sdf, line 72685>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge A) YS) of instance tb_fft64_top.dut.g46865 of module HAX1 <../pnr/out/fft64_top_pnr.sdf, line 72686>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge B) YS) of instance tb_fft64_top.dut.g46865 of module HAX1 <../pnr/out/fft64_top_pnr.sdf, line 72688>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge B) YS) of instance tb_fft64_top.dut.g46865 of module HAX1 <../pnr/out/fft64_top_pnr.sdf, line 72689>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46927 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73271>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46927 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73272>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46928 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73284>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46928 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73285>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46929 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73297>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46929 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73298>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46930 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73310>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46930 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73311>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46933 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73323>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46933 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73324>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46934 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73336>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46934 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73337>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46935 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73349>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46935 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73350>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46936 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73362>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46936 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73363>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46937 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73375>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46937 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73376>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46938 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73388>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46938 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73389>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46940 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73412>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46940 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73413>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46941 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73425>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46941 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73426>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46942 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73438>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46942 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73439>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46943 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73451>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46943 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73452>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46944 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73464>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46944 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73465>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46945 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73477>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46945 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73478>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46946 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73490>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46946 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73491>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46947 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73503>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46947 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73504>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46948 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73516>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46948 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73517>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46949 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73529>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46949 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73530>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46950 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73542>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46950 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73543>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46951 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73555>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46951 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73556>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46952 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73568>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46952 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73569>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46953 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73581>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46953 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73582>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46954 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73594>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46954 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73595>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46955 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73607>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46955 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73608>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46956 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73620>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46956 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73621>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46957 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73633>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46957 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73634>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46958 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73646>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46958 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73647>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46959 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73659>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46959 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73660>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46960 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73672>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46960 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73673>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46961 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73685>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46961 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73686>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46962 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73698>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46962 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73699>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46963 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73711>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46963 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73712>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46964 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73724>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46964 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73725>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46965 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73737>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46965 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73738>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46966 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73750>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46966 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73751>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46967 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73763>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46967 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73764>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46968 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73776>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46968 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73777>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46969 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73789>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46969 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73790>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46970 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73802>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46970 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73803>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46971 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73815>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46971 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73816>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46972 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73828>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46972 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73829>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g46973 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73841>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g46973 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 73842>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47042 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74500>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47042 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74501>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47043 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74513>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47043 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74514>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47044 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74526>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47044 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74527>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47045 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74539>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47045 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74540>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47046 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74552>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47046 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74553>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47047 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74565>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47047 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74566>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47048 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74578>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47048 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74579>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47049 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74591>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47049 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74592>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47050 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74604>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47050 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74605>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47051 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74617>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47051 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74618>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47052 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74630>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47052 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74631>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47053 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74643>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47053 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74644>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47054 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74656>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47054 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74657>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47055 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74669>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47055 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74670>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47056 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74682>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47056 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74683>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47057 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74695>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47057 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74696>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47058 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74708>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47058 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74709>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47059 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74721>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47059 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74722>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47060 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74734>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47060 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74735>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47061 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74747>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47061 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74748>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47062 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74760>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47062 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74761>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47063 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74773>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47063 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74774>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47064 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74786>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47064 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74787>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47065 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74799>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47065 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74800>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47066 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74812>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47066 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74813>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47067 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74825>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47067 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74826>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47068 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74838>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47068 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74839>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47069 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74851>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47069 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74852>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47070 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74864>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47070 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74865>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47071 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74877>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47071 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74878>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47072 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74890>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47072 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74891>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47073 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74903>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47073 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74904>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47074 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74916>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47074 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74917>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47075 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74929>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47075 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74930>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47076 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74942>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47076 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74943>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47077 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74955>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47077 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74956>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47078 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74968>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47078 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74969>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47079 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74981>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47079 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74982>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47080 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74994>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47080 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 74995>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47081 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75007>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47081 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75008>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47082 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75020>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47082 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75021>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47083 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75033>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47083 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75034>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47084 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75046>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47084 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75047>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47085 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75059>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47085 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75060>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47086 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75072>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47086 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75073>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47087 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75085>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47087 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75086>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47088 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75098>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47088 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75099>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47089 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75111>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47089 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75112>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47090 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75124>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47090 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75125>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47091 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75137>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47091 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75138>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47092 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75150>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47092 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75151>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47093 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75163>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47093 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75164>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47094 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75176>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47094 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75177>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47095 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75189>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47095 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75190>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47096 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75202>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47096 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75203>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47097 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75215>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47097 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75216>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47098 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75228>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47098 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75229>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge S) Y) of instance tb_fft64_top.dut.g47099 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75241>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (negedge S) Y) of instance tb_fft64_top.dut.g47099 of module MUX2X1 <../pnr/out/fft64_top_pnr.sdf, line 75242>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 75253>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 75264>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 75275>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 75286>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 75297>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 75308>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_ctrl_count_reg[0]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75539>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_ctrl_count_reg[1]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75557>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_ctrl_count_reg[2]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75575>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_ctrl_count_reg[3]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75593>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_ctrl_count_reg[4]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75611>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_ctrl_count_reg[5]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75629>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_ctrl_count_reg[6]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75647>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_idx_reg[0]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75665>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_idx_reg[1]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75683>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_idx_reg[2]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75701>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_idx_reg[3]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75719>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_idx_reg[4]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75737>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_idx_reg[5]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75755>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[0]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75773>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[1]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75791>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[2]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75809>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[3]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75827>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[4]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75845>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[5]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75863>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[6]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75881>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[7]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75899>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[8]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75917>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[9]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75935>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[10]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75953>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[11]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75971>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[12]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 75989>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[13]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76007>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[14]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76025>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_im_reg[15]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76043>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[0]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76061>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[1]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76079>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[2]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76097>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[3]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76115>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[4]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76133>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[5]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76151>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[6]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76169>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[7]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76187>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[8]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76205>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[9]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76223>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[10]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76241>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[11]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76259>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[12]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76277>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[13]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76295>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[14]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76313>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_deser_out_re_reg[15]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76331>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.u_reorder_addr_natural_reg of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76349>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.u_reorder_frame_ready_reg of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76367>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][0]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76385>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][1]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76403>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][2]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76421>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][3]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76439>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][4]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76457>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][5]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76475>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][6]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76493>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][7]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76511>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][8]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76529>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][9]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76547>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][10]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76565>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][11]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76583>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][12]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76601>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][13]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76619>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][14]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76637>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][15]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76655>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][16]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76673>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][17]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76691>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][18]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76709>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][19]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76727>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][20]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76745>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][21]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76763>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][22]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76781>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][23]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76799>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][24]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76817>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][25]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76835>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][26]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76853>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][27]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76871>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][28]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76889>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][29]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76907>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][30]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76925>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[0][31]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76943>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][0]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76961>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][1]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76979>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][2]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 76997>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][3]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77015>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][4]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77033>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][5]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77051>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][6]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77069>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][7]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77087>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][8]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77105>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][9]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77123>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][10]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77141>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][11]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77159>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][12]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77177>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][13]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77195>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][14]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77213>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][15]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77231>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][16]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77249>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][17]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77267>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][18]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77285>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][19]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77303>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][20]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77321>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][21]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77339>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][22]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77357>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][23]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77375>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][24]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77393>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][25]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77411>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][26]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77429>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][27]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77447>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][28]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77465>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][29]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77483>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][30]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77501>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[1][31]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77519>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][0]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77537>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][1]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77555>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][2]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77573>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][3]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77591>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][4]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77609>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][5]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77627>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][6]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77645>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][7]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77663>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][8]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77681>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][9]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77699>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][10]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77717>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][11]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77735>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][12]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77753>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][13]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77771>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][14]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77789>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][15]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77807>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][16]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77825>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][17]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77843>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][18]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77861>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][19]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77879>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][20]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77897>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][21]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77915>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][22]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77933>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][23]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77951>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][24]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77969>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][25]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 77987>.
+xmelab: *W,SDFNEP: Unable to annotate to non-existent path (IOPATH (posedge CLK) Q) of instance tb_fft64_top.dut.\u_reorder_mem_reg[2][26]  of module DFFPOSX1 <../pnr/out/fft64_top_pnr.sdf, line 78005>.
+xmelab: *W,MXWARN: Reached maximum warning limit for 'SDFNEP'(1000).
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 156497>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 157241>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH C Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 161805>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH C Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 213177>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 228670>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 263207>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268565>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268576>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268587>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268598>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268608>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268619>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268708>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268719>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268730>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268807>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268818>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268829>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268840>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268851>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268862>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268873>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268884>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268895>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268906>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268917>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268961>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268983>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 268994>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 269005>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 269016>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 269027>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 269038>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 289160>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 290817>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH C YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 290823>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 292943>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 296475>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 298184>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 298328>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 298814>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 299090>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 299468>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 300764>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 301124>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 301466>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 301502>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 307658>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 307734>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 307813>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 307825>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 307836>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH C Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 308016>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 313668>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 313690>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 313723>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 313778>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 313800>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 313833>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 313866>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 313877>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 313932>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 313954>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 313987>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 313997>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314009>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314031>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314053>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314086>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314141>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314163>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314185>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314229>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314262>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314273>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314295>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314317>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314328>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314350>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314361>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314394>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314679>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314745>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314790>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314911>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 315198>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 315628>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 315881>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 315903>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 315947>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 316013>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 316178>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 316365>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 316563>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 318979>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 319100>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 327792>.
+	Annotation completed with 0 Errors and 17428 Warnings
+	SDF statistics: 
+		 No. of Pathdelays = 51729   	 No. of Disabled Pathdelays = 0        Annotated = 78.85% (40787/51729.00) 
+		 No. of Tchecks    = 27492   	 No. of Disabled Tchecks    = 0.00     Annotated = 100.00% (27492.00/27492.00) 
+
+				        Total(T) 	   Disabled(D) 	    Annotated(A)	  Percentage(A/(T-D))
+
+		Path Delays 	         51729	             0	             40787	                 78.85
+
+		$setup      	          9164	             0	              9164	                100.00
+
+		$hold       	          9164	             0	              9164	                100.00
+
+		$width      	          9164	             0	              9164	                100.00
+
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.DFFPOSX1:v <0x37ac6949>
+			streams:   0, words:     0
+		worklib.DFFPOSX1:v <0x730b8988>
+			streams:   0, words:     0
+		worklib.DFFPOSX1:v <0x2b1caee6>
+			streams:   0, words:     0
+		worklib.DFFPOSX1:v <0x627e6fca>
+			streams:   0, words:     0
+		worklib.DFFPOSX1:v <0x6973c322>
+			streams:   0, words:     0
+		worklib.fft64_top:v <0x7a162f36>
+			streams:   1, words:   377
+		worklib.tb_fft64_top:v <0x48830def>
+			streams:  17, words: 22829
+		worklib.sdf_annotate_fft64_pnr:v <0x7af97431>
+			streams:   1, words:   137
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                    Instances  Unique
+		Modules:               22,669      26
+		UDPs:                   7,056       2
+		Primitives:            49,344       5
+		Timing outputs:        23,953      11
+		Registers:              4,611      31
+		Scalar wires:          28,583       -
+		Expanded wires:            16       1
+		Vectored wires:             1       -
+		Always blocks:              2       2
+		Initial blocks:            11      11
+		Pseudo assignments:         5       -
+		Timing checks:         27,492   5,175
+		Interconnect:          52,552     559
+		Simulation timescale:     1ps
+	Writing initial simulation snapshot: worklib.tb_fft64_top:v
+Loading snapshot worklib.tb_fft64_top:v .................... Done
+xcelium> source /ECEnet/Apps1/linux/Cadence/XCELIUM2603/tools/xcelium/files/xmsimrc
+xcelium> run
+
+Warning!  Timing violation
+           $setup( posedge D:2362410 PS, posedge CLK:2362790 PS,  0.74 : 740 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[14] 
+            Time: 2362790 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:2431970 PS, posedge CLK:2432770 PS,  0.82 : 820 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[5] 
+            Time: 2432770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:2452340 PS, posedge CLK:2452790 PS,  0.74 : 740 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[14] 
+            Time: 2452790 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3017120 PS, posedge CLK:3017760 PS,  0.81 : 810 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[0] 
+            Time: 3017760 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3017120 PS, posedge CLK:3017760 PS,  0.81 : 810 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[1] 
+            Time: 3017760 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3017120 PS, posedge CLK:3017760 PS,  0.82 : 820 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[2] 
+            Time: 3017760 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3017080 PS, posedge CLK:3017760 PS,  0.81 : 810 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[3] 
+            Time: 3017760 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3017120 PS, posedge CLK:3017770 PS,  0.82 : 820 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[4] 
+            Time: 3017770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3017120 PS, posedge CLK:3017770 PS,  0.82 : 820 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[5] 
+            Time: 3017770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3017110 PS, posedge CLK:3017770 PS,  0.81 : 810 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[6] 
+            Time: 3017770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3017100 PS, posedge CLK:3017770 PS,  0.86 : 860 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[12] 
+            Time: 3017770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3017060 PS, posedge CLK:3017770 PS,  0.86 : 860 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[13] 
+            Time: 3017770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3126980 PS, posedge CLK:3127760 PS,  0.86 : 860 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_re_r_reg[5] 
+            Time: 3127760 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3127020 PS, posedge CLK:3127770 PS,  0.82 : 820 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[5] 
+            Time: 3127770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3152180 PS, posedge CLK:3152770 PS,  0.86 : 860 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[13] 
+            Time: 3152770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3191980 PS, posedge CLK:3192760 PS,  0.81 : 810 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[0] 
+            Time: 3192760 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3191980 PS, posedge CLK:3192760 PS,  0.81 : 810 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[1] 
+            Time: 3192760 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3191980 PS, posedge CLK:3192760 PS,  0.82 : 820 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[2] 
+            Time: 3192760 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3191980 PS, posedge CLK:3192770 PS,  0.82 : 820 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[4] 
+            Time: 3192770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3191980 PS, posedge CLK:3192770 PS,  0.82 : 820 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[5] 
+            Time: 3192770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3191970 PS, posedge CLK:3192770 PS,  0.81 : 810 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[6] 
+            Time: 3192770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3191960 PS, posedge CLK:3192770 PS,  0.86 : 860 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[12] 
+            Time: 3192770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3191920 PS, posedge CLK:3192770 PS,  0.86 : 860 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[13] 
+            Time: 3192770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3217 NS, posedge CLK:3217770 PS,  0.86 : 860 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[12] 
+            Time: 3217770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3216960 PS, posedge CLK:3217770 PS,  0.86 : 860 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[13] 
+            Time: 3217770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3217110 PS, posedge CLK:3217790 PS,  0.78 : 780 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_re_r_reg[13] 
+            Time: 3217790 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3237140 PS, posedge CLK:3237790 PS,  0.78 : 780 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_re_r_reg[13] 
+            Time: 3237790 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3257140 PS, posedge CLK:3257790 PS,  0.78 : 780 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_re_r_reg[13] 
+            Time: 3257790 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3272070 PS, posedge CLK:3272770 PS,  0.86 : 860 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[13] 
+            Time: 3272770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3292160 PS, posedge CLK:3292770 PS,  0.86 : 860 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[13] 
+            Time: 3292770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3302040 PS, posedge CLK:3302790 PS,  0.78 : 780 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_re_r_reg[13] 
+            Time: 3302790 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3347080 PS, posedge CLK:3347760 PS,  0.81 : 810 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[0] 
+            Time: 3347760 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3347080 PS, posedge CLK:3347760 PS,  0.81 : 810 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[1] 
+            Time: 3347760 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3347080 PS, posedge CLK:3347760 PS,  0.82 : 820 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[2] 
+            Time: 3347760 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3347040 PS, posedge CLK:3347760 PS,  0.81 : 810 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[3] 
+            Time: 3347760 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3347080 PS, posedge CLK:3347770 PS,  0.82 : 820 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[4] 
+            Time: 3347770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3347080 PS, posedge CLK:3347770 PS,  0.82 : 820 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[5] 
+            Time: 3347770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3347070 PS, posedge CLK:3347770 PS,  0.81 : 810 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[6] 
+            Time: 3347770 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:3347310 PS, posedge CLK:3347790 PS,  0.74 : 740 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[14] 
+            Time: 3347790 PS
+
+
+Warning!  Timing violation
+           $setup( posedge D:4611960 PS, posedge CLK:4612770 PS,  0.82 : 820 PS );
+            File: /ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v, line = 301
+           Scope: tb_fft64_top.dut.\u_tw64_out_im_r_reg[5] 
+            Time: 4612770 PS
+
+frame 0: max error  0.00 LSB at bin 0, SNR  156.2 dB
+frame 1: max error  0.00 LSB at bin 58, SNR  168.3 dB
+  frame 2 bin  5: got (     X,      x)  expected (  16383.9,       0.0)
+frame 2: max error 16383.95 LSB at bin 5, SNR   -0.0 dB
+  frame 3 bin 13: got (     X,      x)  expected (   8192.0,       0.0)
+  frame 3 bin 51: got (     X,      x)  expected (   8192.0,       0.0)
+frame 3: max error 8191.97 LSB at bin 51, SNR   -0.0 dB
+  frame 4 bin 32: got ( 16383,      0)  expected (  16384.0,       0.0)
+frame 4: max error  1.00 LSB at bin 32, SNR   84.3 dB
+frame 5: max error 12987.74 LSB at bin 39, SNR    4.9 dB
+TEST FAILED: 3 errors
+Simulation complete via $finish(1) at time 6410 NS + 0
+../tb/tb_fft64_top.v:163         $finish;
+xcelium> exit
+TOOL:	xrun	26.03-s007: Exiting on Nov 23, 2026 at 21:16:52 EST  (total: 00:00:17)
