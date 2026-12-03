@@ -1,0 +1,197 @@
+xrun: 26.03-s007: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun	26.03-s007: Started on Dec 02, 2026 at 20:34:28 EST
+xrun
+	-access +rwc
+	-timescale 1ns/1ps
+	+incdir+../rtl
+	../tb/tb_fft64_top.v
+	../tb/sdf_annotate_fft64_pnr.v
+	../pnr/out/fft64_top_pnr.v
+	/ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v
+	-top tb_fft64_top
+	-top sdf_annotate_fft64_pnr
+	-l xrun_pnr_sdf.log
+file: ../tb/sdf_annotate_fft64_pnr.v
+	module worklib.sdf_annotate_fft64_pnr:v
+		errors: 0, warnings: 0
+file: ../pnr/out/fft64_top_pnr.v
+	module worklib.fft_ctrl:v
+		errors: 0, warnings: 0
+	module worklib.in_deser:v
+		errors: 0, warnings: 0
+	module worklib.reorder_buf:v
+		errors: 0, warnings: 0
+	module worklib.out_ser:v
+		errors: 0, warnings: 0
+	module worklib.delay_line_DEPTH32_WIDTH32:v
+		errors: 0, warnings: 0
+	module worklib.bf1_DELAY32:v
+		errors: 0, warnings: 0
+	module worklib.delay_line_DEPTH16_WIDTH32:v
+		errors: 0, warnings: 0
+	module worklib.bf2_DELAY16:v
+		errors: 0, warnings: 0
+	module worklib.delay_line_DEPTH8_WIDTH32:v
+		errors: 0, warnings: 0
+	module worklib.bf1_DELAY8:v
+		errors: 0, warnings: 0
+	module worklib.delay_line_DEPTH4_WIDTH32:v
+		errors: 0, warnings: 0
+	module worklib.bf2_DELAY4:v
+		errors: 0, warnings: 0
+	module worklib.delay_line_DEPTH2_WIDTH32:v
+		errors: 0, warnings: 0
+	module worklib.bf1_DELAY2:v
+		errors: 0, warnings: 0
+	module worklib.delay_line_DEPTH1_WIDTH32:v
+		errors: 0, warnings: 0
+	module worklib.bf2_DELAY1:v
+		errors: 0, warnings: 0
+	module worklib.cmult_w16:v
+		errors: 0, warnings: 0
+	module worklib.twiddle_rom_w64:v
+		errors: 0, warnings: 0
+	module worklib.cmult_w64:v
+		errors: 0, warnings: 0
+	module worklib.fft64_top:v
+		errors: 0, warnings: 0
+	Elaborating the design hierarchy:
+		Caching library 'worklib' ....... Done
+	Top level design units:
+		worklib.tb_fft64_top:v (module)
+		worklib.sdf_annotate_fft64_pnr:v (module)
+	Reading SDF file from location "../pnr/out/fft64_top_pnr.sdf"
+	Writing compiled SDF file to "fft64_top_pnr.sdf.X".
+	Annotating SDF timing data:
+		Compiled SDF file:     fft64_top_pnr.sdf.X
+		Log file:              sdf_annotate_pnr.log
+		Backannotation scope:  tb_fft64_top.dut
+		Configuration file:    
+		MTM control:           MAXIMUM
+		Scale factors:         
+		Scale type:            
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 58852>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 147918>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 216204>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 243813>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 264563>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 271418>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 273945>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 289056>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 296775>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 297835>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 302856>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 305080>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 306915>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 307113>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH C Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 307459>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 307857>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 313982>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH C YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 313986>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314492>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH C YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314496>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314837>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH C YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 314841>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 315167>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH C YC)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 315171>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH C Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 320588>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH C Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 320613>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 321025>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 321181>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH C Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 321194>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH C Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 321219>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 321243>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 321324>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 329453>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 330256>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 330652>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 332249>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH B Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 333310>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 334356>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 341434>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 341467>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 341533>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 341832>.
+xmelab: *W,SDFNDP: Annotation resulted in a negative delay value or pulse limit to specify path or interconnect delay ((IOPATH A Y)), setting to 0 <../pnr/out/fft64_top_pnr.sdf, line 341854>.
+	Annotation completed with 0 Errors and 43 Warnings
+	SDF statistics: 
+		 No. of Pathdelays = 50971   	 No. of Disabled Pathdelays = 0        Annotated = 100.00% (50971/50971.00) 
+		 No. of Tchecks    = 27546   	 No. of Disabled Tchecks    = 0.00     Annotated = 100.00% (27546.00/27546.00) 
+
+				        Total(T) 	   Disabled(D) 	    Annotated(A)	  Percentage(A/(T-D))
+
+		Path Delays 	         50971	             0	             50971	                100.00
+
+		$setup      	          9182	             0	              9182	                100.00
+
+		$hold       	          9182	             0	              9182	                100.00
+
+		$width      	          9182	             0	              9182	                100.00
+
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.DFFPOSX1:v <0x37ac6949>
+			streams:   0, words:     0
+		worklib.bf2_DELAY1:v <0x3393434d>
+			streams:   0, words:     0
+		worklib.bf1_DELAY2:v <0x66eaf0f7>
+			streams:   0, words:     0
+		worklib.bf2_DELAY4:v <0x5af7b502>
+			streams:   0, words:     0
+		worklib.bf1_DELAY8:v <0x6bd49437>
+			streams:   0, words:     0
+		worklib.bf2_DELAY16:v <0x374b5e25>
+			streams:   0, words:     0
+		worklib.bf1_DELAY32:v <0x72fa1950>
+			streams:   0, words:     0
+		worklib.DFFPOSX1:v <0x2b1caee6>
+			streams:   0, words:     0
+		worklib.DFFPOSX1:v <0x6973c322>
+			streams:   0, words:     0
+		worklib.DFFPOSX1:v <0x627e6fca>
+			streams:   0, words:     0
+		worklib.DFFPOSX1:v <0x3a6948a4>
+			streams:   0, words:     0
+		worklib.tb_fft64_top:v <0x43b716cf>
+			streams:  17, words: 22829
+		worklib.sdf_annotate_fft64_pnr:v <0x7af97431>
+			streams:   1, words:   137
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                    Instances  Unique
+		Modules:               22,514      44
+		UDPs:                   7,504       2
+		Primitives:            47,807       5
+		Timing outputs:        23,799      12
+		Registers:              4,620      31
+		Scalar wires:          28,488       -
+		Expanded wires:            16       1
+		Always blocks:              2       2
+		Initial blocks:            11      11
+		Pseudo assignments:         4       -
+		Timing checks:         27,546   5,191
+		Interconnect:          51,781     521
+		Simulation timescale:     1ps
+	Writing initial simulation snapshot: worklib.tb_fft64_top:v
+Loading snapshot worklib.tb_fft64_top:v .................... Done
+xcelium> source /ECEnet/Apps1/linux/Cadence/XCELIUM2603/tools/xcelium/files/xmsimrc
+xcelium> run
+xmsim: *W,VCDFOP: Unable to open VCD file sim/tb_fft64_top.vcd (check file permissions).
+            Time: 0 FS + 1
+
+frame 0: max error  0.00 LSB at bin 0, SNR  156.2 dB
+frame 1: max error  0.00 LSB at bin 58, SNR  168.3 dB
+  frame 2 bin  5: got ( 16383,      0)  expected (  16383.9,       0.0)
+frame 2: max error  1.37 LSB at bin 61, SNR   73.7 dB
+  frame 3 bin 13: got (  8192,      0)  expected (   8192.0,       0.0)
+  frame 3 bin 51: got (  8192,      0)  expected (   8192.0,       0.0)
+frame 3: max error  1.42 LSB at bin 7, SNR   68.3 dB
+  frame 4 bin 32: got ( 16383,      0)  expected (  16384.0,       0.0)
+frame 4: max error  1.00 LSB at bin 32, SNR   84.3 dB
+frame 5: max error  2.91 LSB at bin 0, SNR   70.3 dB
+TEST PASSED: 6 frames within 4 LSB of DFT/64
+Simulation complete via $finish(1) at time 6410 NS + 0
+../tb/tb_fft64_top.v:163         $finish;
+xcelium> exit
+TOOL:	xrun	26.03-s007: Exiting on Dec 02, 2026 at 20:34:42 EST  (total: 00:00:14)

@@ -3,15 +3,15 @@
 ==================================================================================
 === CALIBRE::DRC-H SUMMARY REPORT
 ===
-Execution Date/Time:       Sat Nov 28 17:35:36 2026
+Execution Date/Time:       Wed Dec  2 20:38:35 2026
 Calibre Version:           v2019.4_28.13    Fri Nov 1 16:24:11 PDT 2019
 Rule File Pathname:        drc.rul
 Rule File Title:           
 Layout System:             GDS
 Layout Path(s):            ../../out/fft64_top.gds
 Layout Primary Cell:       fft64_top
-Current Directory:         /Users/Grad/jacobhc/VLSI_F26/fft/pnr/calibre/drc
-User Name:                 jacobhc
+Current Directory:         /Users/Grad/cbuitano/eece7353-fft/pnr/calibre/drc
+User Name:                 cbuitano
 Maximum Results/RuleCheck: 1000
 Maximum Result Vertices:   4096
 DRC Results Database:      fft64_top.drc.results (ASCII)
@@ -30,32 +30,32 @@ Keep Empty Checks:         YES
 ----------------------------------------------------------------------------------
 --- ORIGINAL LAYER STATISTICS
 ---
-LAYER pwell ...... TOTAL Original Geometry Count = 23     (64840)
-LAYER nwell ...... TOTAL Original Geometry Count = 23     (64840)
-LAYER active ..... TOTAL Original Geometry Count = 484    (679071)
-LAYER poly ....... TOTAL Original Geometry Count = 474    (606355)
-LAYER pimplant ... TOTAL Original Geometry Count = 242    (337205)
-LAYER nimplant ... TOTAL Original Geometry Count = 242    (341866)
+LAYER pwell ...... TOTAL Original Geometry Count = 23     (64228)
+LAYER nwell ...... TOTAL Original Geometry Count = 23     (64228)
+LAYER active ..... TOTAL Original Geometry Count = 484    (675121)
+LAYER poly ....... TOTAL Original Geometry Count = 474    (604533)
+LAYER pimplant ... TOTAL Original Geometry Count = 242    (335205)
+LAYER nimplant ... TOTAL Original Geometry Count = 242    (339916)
 LAYER vth ........ TOTAL Original Geometry Count = 0      (0)
 LAYER vtg ........ TOTAL Original Geometry Count = 0      (0)
-LAYER metal1 ..... TOTAL Original Geometry Count = 25100  (465075)
-LAYER contact .... TOTAL Original Geometry Count = 1248   (1326995)
-LAYER metal2 ..... TOTAL Original Geometry Count = 150440 (305007)
-LAYER metal3 ..... TOTAL Original Geometry Count = 80446  (151747)
-LAYER metal4 ..... TOTAL Original Geometry Count = 16342  (33942)
-LAYER metal5 ..... TOTAL Original Geometry Count = 2570   (7271)
-LAYER metal6 ..... TOTAL Original Geometry Count = 312    (1911)
-LAYER metal7 ..... TOTAL Original Geometry Count = 31     (59)
-LAYER metal8 ..... TOTAL Original Geometry Count = 11     (21)
+LAYER metal1 ..... TOTAL Original Geometry Count = 24286  (460355)
+LAYER contact .... TOTAL Original Geometry Count = 1250   (1315771)
+LAYER metal2 ..... TOTAL Original Geometry Count = 147490 (301046)
+LAYER metal3 ..... TOTAL Original Geometry Count = 78326  (148969)
+LAYER metal4 ..... TOTAL Original Geometry Count = 15253  (31288)
+LAYER metal5 ..... TOTAL Original Geometry Count = 1379   (5300)
+LAYER metal6 ..... TOTAL Original Geometry Count = 106    (1532)
+LAYER metal7 ..... TOTAL Original Geometry Count = 0      (0)
+LAYER metal8 ..... TOTAL Original Geometry Count = 0      (0)
 LAYER metal9 ..... TOTAL Original Geometry Count = 0      (0)
 LAYER metal10 .... TOTAL Original Geometry Count = 0      (0)
-LAYER via1 ....... TOTAL Original Geometry Count = 43     (151544)
-LAYER via2 ....... TOTAL Original Geometry Count = 22     (65381)
-LAYER via3 ....... TOTAL Original Geometry Count = 21     (23039)
-LAYER via4 ....... TOTAL Original Geometry Count = 11     (6893)
-LAYER via5 ....... TOTAL Original Geometry Count = 81     (6300)
-LAYER via6 ....... TOTAL Original Geometry Count = 1      (19)
-LAYER via7 ....... TOTAL Original Geometry Count = 1      (11)
+LAYER via1 ....... TOTAL Original Geometry Count = 43     (150161)
+LAYER via2 ....... TOTAL Original Geometry Count = 22     (65663)
+LAYER via3 ....... TOTAL Original Geometry Count = 21     (22099)
+LAYER via4 ....... TOTAL Original Geometry Count = 11     (6268)
+LAYER via5 ....... TOTAL Original Geometry Count = 81     (6145)
+LAYER via6 ....... TOTAL Original Geometry Count = 0      (0)
+LAYER via7 ....... TOTAL Original Geometry Count = 0      (0)
 LAYER via8 ....... TOTAL Original Geometry Count = 0      (0)
 LAYER via9 ....... TOTAL Original Geometry Count = 0      (0)
 ----------------------------------------------------------------------------------
@@ -231,8 +231,8 @@ RULECHECK Antenna.metal10 ... TOTAL Result Count = 0 (0)
 ----------------------------------------------------------------------------------
 --- SUMMARY
 ---
-TOTAL CPU Time:                  38
-TOTAL REAL Time:                 12
-TOTAL Original Layer Geometries: 278168 (4639392)
+TOTAL CPU Time:                  33
+TOTAL REAL Time:                 11
+TOTAL Original Layer Geometries: 269756 (4597828)
 TOTAL DRC RuleChecks Executed:   167
 TOTAL DRC Results Generated:     0 (0)
