@@ -49,6 +49,28 @@
 - Removed functional testbench as it didnt provide meaningful results outside of the existing testbenches.
 - `cmult_w16`, `cmult_w64`: moved the output register declarations and the clocked `always` block below the rounding and saturation logic so every signal is declared before it is used. Genus flagged these as used before declaration. 
 
+### 2026-11-30 (Catalina)
+
+#### Changes
+- cmult_w16, cmult_w64: products and sum are registered in the first stage, rounding and saturation in the second. Outputs and the 2-clock latency are unchanged.
+- twiddle_rom_w64: stores the 0 to 45 degree values and builds the other angles by symmetry. All 64 outputs match the previous table.
+- Removed tb/gen_twiddle_rom.v.
+- Added tb/tb_fft64_reset.v, which resets mid-frame, checks that out_valid stays low, and checks 4 frames against DFT/64 after the reset.
+
+#### Decisions
+- Split the multipliers since their output registers were the worst paths in synthesis and P&R.
+- Symmetric twiddle ROM to match the proposal block diagram.
+
+### 2026-12-03 (Catalina), clock gating
+
+#### Changes
+- Added rtl/clk_gate.v, a latch and AND gate clock gate.
+- reorder_buf: each row has its own gated clock, enabled only when that row is written.
+
+#### Decisions
+- Registers are 70% of the power, mostly clock power. Each reorder buffer row is written once per frame but was clocked every cycle.
+- The OSU library has no clock gating cell, so the gate is built from a latch and an AND gate.
+
 ## Synthesis
 
 ### 2026-11-19 (Jacob)
@@ -81,6 +103,20 @@
 - Keep the RTL hierarchy through synthesis so Innovus can place each block inside its own placement guide and the area report gives a per-block breakdown.
 - Cross-boundary optimization is lost which can impact timing results, reducing operational frequency.
 - Catalina will rerun the full flow on a separate branch with her split multiplier RTL, using the same `genus.tcl` and `innovus.tcl`, so the report can compare the two results with only the RTL changed.
+
+### 2026-12-02 (Catalina)
+
+#### Changes
+- Synthesized the split multiplier RTL with the same genus.tcl and fft64_top.sdc: timing met at 5 ns with +492 ps slack, 99,058 um^2 cell area, 24.0 mW with default activity.
+- Zero delay and SDF gate-level simulations pass with 0 timing violations.
+- Reports in syn/reports_cats/, logs in sim/xcelium_gate_*_cats.log.
+
+### 2026-12-03 (Catalina), clock gating
+
+#### Changes
+- Re-synthesized with the clock gated reorder buffer: +446 ps slack, 85,127 um^2 cell area, 17.0 mW with default activity.
+- Zero delay and SDF gate-level simulations pass with 0 timing violations.
+- Reports in syn/reports_cg/, logs in sim/xcelium_gate_*_cg.log.
 
 ## Place and Route
 
@@ -127,6 +163,25 @@
 - `syn/genus.tcl` and `pnr/innovus.tcl`: `NAND3X1` set to dont_use. Its layout fails Metal1.5 in DRC.
 - `pnr/innovus.tcl`: `specifyCellPad BUFX2 -left 1 -right 1`, and power ring spacing raised from 1 um to 1.5 um.
 - Earlier Calibre results moved to `pnr/calibre/drc_guided/` and `pnr/calibre/lvs_guided/`.
+
+### 2026-12-02 (Catalina)
+
+#### Changes
+- pnr/mmmc.tcl: SDC path changed from ../syn/reports/ to ../syn/out/, since syn/reports/ was removed.
+
+#### Results
+- Setup and hold met at 200 MHz (+0.005 / +0.009 ns), no DRC violations, connectivity clean.
+- 82,633 um^2 cell area, 65.2% density, 293,808 um wire length, 51.0 mW with default activity.
+- Post-route SDF simulation passes with 0 timing violations. Calibre DRC 0 results, LVS CORRECT.
+- Reports in pnr/reports_cats/, log in sim/xcelium_pnr_sdf_cats.log.
+
+### 2026-12-03 (Catalina), clock gating
+
+#### Results
+- Setup and hold met at 200 MHz (+0.101 / +0.001 ns), no DRC violations.
+- 74,396 um^2 cell area, 68.0% density, 270,832 um wire length, 43.8 mW with default activity.
+- Post-route SDF simulation passes with 0 timing violations. Calibre DRC 0 results, LVS CORRECT.
+- Reports in pnr/reports_cg/, log in sim/xcelium_pnr_sdf_cg.log.
 
 ## Repository
 
