@@ -91,7 +91,7 @@ eece7353-fft/
 | ![Placed chip with trial routing](docs/images/chip_placed.png) | ![Block regions in the Innovus amoeba view](docs/images/chip_blocks.png) |
 | Full chip after placement in Innovus. Power ring and metal6 stripes in orange, input pins on the right edge, output pins on the left, clk and rst_n on the top and bottom. | Individual block locations on the layout. `u_reorder` takes the largest area on the top left, and the pipeline runs from `u_st1` on the right down and across to `u_st6` on the left. |
 | ![Standard cells only](docs/images/chip_cells.png) | ![2.5D view of the GDS in KLayout](docs/images/gds_2p5d.png) |
-| Standard cells with the wires hidden. | 2.5D view of a representative part of the final GDS in KLayout, with layer heights stretched 5x. Power straps on top, signal routing in the middle, standard cells at the bottom. |
+| Standard cells with the wires hidden. | 2.5D view of a representative part of the final GDS in Innovus, with layer heights stretched 5x. Power straps on top, signal routing in the middle, standard cells at the bottom. |
 
 | Clock routing | Critical path |
 | --- | --- |
