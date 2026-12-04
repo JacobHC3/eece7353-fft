@@ -117,7 +117,27 @@ Clock tree from the `clk` pin (top) through three buffer levels (green) to about
 | Baseline flow | Jacob | Synthesis, gate-level simulation, place and route, post-route simulation, GDSII, Calibre DRC and LVS on the baseline RTL | `main` |
 | Initial improved design | Catalina | Split multiplier pipeline stages, gated `cmult_w16` registers, symmetric twiddle ROM from the proposal, mid-frame reset testbench | `cats-rtl-fixes`, `cats-twiddle-rom` |
 | Full improved flow | Catalina | The same scripts from `main` run on the improved RTL, through P&R, DRC and LVS | `cats-full-flow` |
+| Clock gating | Catalina | Gated clock per reorder buffer row, same flow | `cats-clock-gating` |
 
+## Results Comparison
+
+Same scripts on three RTL versions. Power uses default switching activity.
+
+| Metric | Baseline (`main`) | Split multipliers ([`cats-full-flow`](https://github.com/JacobHC3/eece7353-fft/tree/cats-full-flow)) | Clock gating ([`cats-clock-gating`](https://github.com/JacobHC3/eece7353-fft/tree/cats-clock-gating)) |
+| --- | --- | --- | --- |
+| Synthesis slack | +32 ps | +492 ps | +446 ps |
+| Synthesis area | 100,004 um^2 | 99,058 um^2 | 85,127 um^2 |
+| Synthesis power | 23.6 mW | 24.0 mW | 17.0 mW |
+| Setup / hold WNS | +0.027 / +0.010 ns | +0.005 / +0.009 ns | +0.101 / +0.001 ns |
+| P&R cell area | 83,287 um^2 | 82,633 um^2 | 74,396 um^2 |
+| Wire length | 299,329 um | 293,808 um | 270,832 um |
+| P&R power | 50.3 mW | 51.0 mW | 43.8 mW |
+| Simulations | Pass, 0 timing violations | Pass, 0 timing violations | Pass, 0 timing violations |
+| Calibre DRC / LVS | 0 / CORRECT | 0 / CORRECT | 0 / CORRECT |
+
+Split multipliers: a register inside each multiplier halves the longest path.
+
+Clock gating: each reorder buffer row is clocked only when written, which cuts area 11% and power 13%.
 
 ## Documents
 
