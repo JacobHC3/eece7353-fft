@@ -13,28 +13,42 @@ module reorder_buf (
     output wire        [`INDEX_W-1:0] out_idx
 );
 
+    localparam WORD_W = `DATA_W * 2;
+
     reg                       out_en_r;
     reg signed [`DATA_W-1:0]  out_re_r;
     reg signed [`DATA_W-1:0]  out_im_r;
     reg        [`INDEX_W-1:0] out_idx_r;
 
-    // Memory to store a frame's FFT samples in bit-reversed order.
-    reg [(`DATA_W*2)-1:0] mem [`FFT_SIZE-1:0];
-    
-    // Bit-reversed index for writing to memory.
     wire [`INDEX_W-1:0] idx_rev = {in_idx[0], in_idx[1], in_idx[2], in_idx[3], in_idx[4], in_idx[5]};
 
     reg addr_natural;
     reg frame_ready;
 
-    // Memory address for reading the previous frame.
     wire [`INDEX_W-1:0] addr = addr_natural ? in_idx : idx_rev;
 
-    // Write each input sample to memory in bit-reversed order.
-    always @(posedge clk) begin
-        if (in_en)
-            mem[addr] <= {in_re, in_im};
-    end
+    wire [WORD_W*`FFT_SIZE-1:0] rows;
+
+    genvar row_i;
+    generate
+        for (row_i = 0; row_i < `FFT_SIZE; row_i = row_i + 1) begin : row
+            wire             row_clk;
+            reg [WORD_W-1:0] data;
+
+            clk_gate u_cg (
+                .clk  (clk),
+                .en   (in_en && (addr == row_i)),
+                .gclk (row_clk)
+            );
+
+            always @(posedge row_clk)
+                data <= {in_re, in_im};
+
+            assign rows[row_i*WORD_W +: WORD_W] = data;
+        end
+    endgenerate
+
+    wire [WORD_W-1:0] read_word = rows[addr*WORD_W +: WORD_W];
 
     always @(posedge clk) begin
         if (!rst_n) begin
@@ -45,14 +59,11 @@ module reorder_buf (
             out_im_r     <= {`DATA_W{1'b0}};
             out_idx_r    <= {`INDEX_W{1'b0}};
         end else begin
-            // Read the previous frame in natural order when a valid frame arrives.
             out_en_r <= 1'b0;
             if (in_en) begin
-                // Read the previous frame, tag output with bin number, and mark it valid.
-                {out_re_r, out_im_r} <= mem[addr];
+                {out_re_r, out_im_r} <= read_word;
                 out_idx_r <= in_idx;
                 out_en_r  <= frame_ready;
-                // Swap the address pattern at the end of a frame (6'd63) and mark it ready for the next frame.
                 if (in_idx == {`INDEX_W{1'b1}}) begin
                     addr_natural <= ~addr_natural;
                     frame_ready  <= 1'b1;
@@ -65,6 +76,5 @@ module reorder_buf (
     assign out_re  = out_re_r;
     assign out_im  = out_im_r;
     assign out_idx = out_idx_r;
-
 
 endmodule
