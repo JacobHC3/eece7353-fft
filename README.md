@@ -1,18 +1,18 @@
 # EECE 7353 FFT Accelerator
 
-A 64-point FFT accelerator chip for EECE 7353 (VLSI Design), Fall 2026, by Jacob Collier and Catalina Buitano. It takes a stream of 16-bit complex samples and outputs the 64-point FFT of every frame in natural bin order, using a radix-2^2 single-path delay feedback pipeline at 200 MHz. The design is taken from Verilog through synthesis, place and route, and Calibre DRC and LVS to a GDSII layout in the OSU FreePDK45 45 nm standard cell library.
+This branch holds the split multiplier version. A 64-point FFT accelerator chip for EECE 7353 (VLSI Design), Fall 2026, by Jacob Collier and Catalina Buitano. It takes a stream of 16-bit complex samples and outputs the 64-point FFT of every frame in natural bin order, using a radix-2^2 single-path delay feedback pipeline at 200 MHz. The design is taken from Verilog through synthesis, place and route, and Calibre DRC and LVS to a GDSII layout in the OSU FreePDK45 45 nm standard cell library.
 
 ## Status
 
 | Stage | Tool | Result | Details |
 | --- | --- | --- | --- |
 | RTL | iverilog, Xcelium | All 10 testbenches pass | `tb/results.md` |
-| Synthesis | Genus | 200 MHz met, +32 ps slack | `syn/results.md` |
-| Gate-level simulation | Xcelium | Pass, zero delay and SDF | `syn/results.md` |
-| Place and route | Innovus | 200 MHz met, setup +0.027 ns, hold +0.010 ns | `pnr/results.md` |
-| Post-route simulation | Xcelium | Pass, 0 timing violations | `pnr/results.md` |
-| DRC | Calibre | 0 results | `pnr/results.md` |
-| LVS | Calibre | CORRECT | `pnr/results.md` |
+| Synthesis | Genus | 200 MHz met, +492 ps slack | `syn/reports_cats/` |
+| Gate-level simulation | Xcelium | Pass, zero delay and SDF | `sim/xcelium_gate_*_cats.log` |
+| Place and route | Innovus | 200 MHz met, setup +0.005 ns, hold +0.009 ns | `pnr/reports_cats/` |
+| Post-route simulation | Xcelium | Pass, 0 timing violations | `sim/xcelium_pnr_sdf_cats.log` |
+| DRC | Calibre | 0 results | `pnr/calibre/drc/` |
+| LVS | Calibre | CORRECT | `pnr/calibre/lvs/` |
 
 ## Repository Layout
 
@@ -23,11 +23,11 @@ eece7353-fft/
 ├── sim/                 Simulation logs (RTL, gate-level, post-route)
 ├── syn/                 Genus synthesis script, constraints, netlist, reports
 │   ├── netlist/         Final gate-level netlist and SDF
-│   └── reports_final/   Area, timing, power, and gate reports
+│   └── reports_*/       Area, timing, power, and gate reports
 ├── pnr/                 Innovus place and route, GDSII stream, Calibre
 │   ├── cells/           OSU cell layouts with FreePDK45 layer numbers
 │   ├── calibre/         DRC and LVS scripts, rule wrappers, and results
-│   └── reports_final/   Timing, power, DRC, and connectivity reports
+│   └── reports_*/       Timing, power, DRC, and connectivity reports
 ├── docs/                Project proposal
 ├── references/          Reference papers cited in SPEC.md
 ├── Makefile             Local RTL simulation and lint
@@ -45,7 +45,7 @@ eece7353-fft/
 | `in_deser.v` | Input deserializer that puts two input words into one complex sample |
 | `bf1.v`, `bf2.v` | Butterfly stages 1 and 2 |
 | `delay_line.v` | Shift register used inside each butterfly |
-| `cmult_w64.v`, `twiddle_rom_w64.v` | General twiddle multiplier after stage 2 and its ROM |
+| `cmult_w64.v`, `twiddle_rom_w64.v` | General twiddle multiplier after stage 2 and its ROM, which stores 0 to 45 degrees and builds the rest by symmetry |
 | `cmult_w16.v` | Constant twiddle multiplier after stage 4 |
 | `reorder_buf.v` | Reorders last stage outputs into bit-reversed to natural order buffer |
 | `out_ser.v` | Output serializer that splits each result into two output words per sample |
@@ -56,7 +56,7 @@ eece7353-fft/
 | --- | --- |
 | `tb_<block>.v` | Each blocks self checking test bench, prints TEST PASSED or TEST FAILED |
 | `tb_fft64_top.v` | Full chip test, 6 frames checked against a direct DFT/64 |
-| `gen_twiddle_rom.v` | Generates `rtl/twiddle_rom_w64.v` |
+| `tb_fft64_reset.v` | Mid-frame reset test, then 4 frames checked against DFT/64 |
 | `sdf_annotate_fft64.v` | Loads the synthesis SDF for gate-level simulation |
 | `sdf_annotate_fft64_pnr.v` | Loads the post-route SDF |
 | `results.md` | What each testbench checks and its result |
@@ -68,7 +68,7 @@ eece7353-fft/
 | `genus.tcl` | Synthesis script |
 | `fft64_top.sdc` | Timing constraints (5 ns clock) |
 | `netlist/` | `fft64_top_netlist.v` and `fft64_top.sdf` used for PNR and gate-level simulation |
-| `reports_final/` | Genus reports and log for the final netlist |
+| `reports_final/`, `reports_cats/` | Genus reports for the baseline and split multiplier netlists |
 | `results.md` | Synthesis results and run history |
 
 ### pnr/
@@ -81,7 +81,7 @@ eece7353-fft/
 | `export_cells.sh` | Regenerates `cells/` from the OSU Virtuoso library |
 | `stream_gds.tcl` | Rewrites the GDS from a saved design without rerunning P&R |
 | `calibre/` | `run_drc.sh`, `run_lvs.sh`, `make_cells_lvs.sh`, and the final DRC and LVS results |
-| `reports_final/` | Innovus reports and log for the final layout |
+| `reports_final/`, `reports_cats/` | Innovus reports for the baseline and split multiplier layouts |
 | `results.md` | P&R, DRC, and LVS results and run history |
 
 ## Layout

@@ -17,8 +17,8 @@ The general operating principle of the chip is to take a stream of complex 16-bi
 | Throughput | One frame every 128 clocks (640 ns), frames back to back | 64 samples x 2 clocks |
 | Supply voltage | 1.1 V | `gscl45nm.lib` nominal |
 | Library / corner | OSU FreePDK45 `gscl45nm`, typical corner, 27 C | `gscl45nm.lib` default operating conditions |
-| Area | 83,287 um^2 cell area, die 378.5 x 375.8 um | `pnr/results.md` |
-| Power | 50.3 mW at default switching activity | `pnr/results.md` |
+| Area | 82,633 um^2 cell area | `pnr/reports_cats/` |
+| Power | 51.0 mW at default switching activity | `pnr/reports_cats/` |
 
 ## 3. Interfaces
 
@@ -83,7 +83,7 @@ Single-path delay feedback means each stage has one delay line that holds the fi
 `in_deser` -> BF I (32) -> BF II (16) -> x W64 -> BF I (8) -> BF II (4) -> x W16 -> BF I (2) -> BF II (1) -> reorder buffer -> `out_ser`
 
 - BF II folds the -j rotation into its add and subtract by swapping real and imaginary, so no separate negation is needed.
-- The W64 multiplier sits after stage 2. The W16 multiplier after stage 4 only uses 3 constants (cos and sin of 22.5 deg and cos 45 deg), which synthesize as shift-and-add.
+- The W64 multiplier sits after stage 2. Its ROM stores the 0 to 45 degree values and builds the other angles by symmetry. The W16 multiplier after stage 4 only uses 3 constants (cos and sin of 22.5 deg and cos 45 deg), which synthesize as shift-and-add.
 
 ### 4.4 Control and Timing
 
@@ -99,6 +99,7 @@ Single-path delay feedback means each stage has one delay line that holds the fi
 | -j rotation of -32768 | Done inside the 17-bit add, so it does not wrap |
 | Twiddle values | Q1.15. +1.0 is clamped to `0x7fff`, and -1.0 is `0x8000` |
 | Multiplier output | 33-bit sum of products, + 16384, take bits 30:15 (round half up), saturate to 16 bits |
+| Multiplier pipeline | Products and sum in the first stage, rounding and saturation in the second |
 
 ### 4.6 Output Ordering
 
@@ -110,16 +111,16 @@ The address order alternates between bit-reversed and natural each frame, so onl
 
 | Metric | Value | Source |
 | --- | --- | --- |
-| Clock | 200 MHz met after P&R, setup slack +0.027 ns, hold slack +0.010 ns | `pnr/results.md` |
-| Fastest clock with no uncertainty margin | About 219 MHz | Post-route worst path in `u_tw64` |
+| Clock | 200 MHz met after P&R, setup slack +0.005 ns, hold slack +0.009 ns | `pnr/reports_cats/` |
+| Fastest clock with no uncertainty margin | About 218 MHz | Post-route worst path |
 | Throughput | 100 MS/s, one 64-point FFT every 640 ns (1.56 million frames/s) | 2 clocks per sample |
 | Latency | First output of a frame 2 frames + 12 clocks after its first input (268 clocks, 1.34 us, at full input rate) | Measured in `tb_fft64_top` with and without idle input clocks |
 | Worst error | 2.91 LSB over all test frames (limit 4 LSB) | `tb/results.md` |
 | SNR on non-trivial inputs | 68.3 to 84.3 dB | `tb/results.md` |
 | Effective bits | About 11 bits on full-scale random input (70.3 dB) | (SNR - 1.76) / 6.02 |
-| Power | 50.3 mW at default switching activity | `pnr/results.md` |
-| Energy per FFT | About 32 nJ (50.3 mW x 640 ns) | Estimate, default activity |
-| Cell area | 83,287 um^2 (23,039 cells) | `pnr/results.md` |
+| Power | 51.0 mW at default switching activity | `pnr/reports_cats/` |
+| Energy per FFT | About 33 nJ (51.0 mW x 640 ns) | Estimate, default activity |
+| Cell area | 82,633 um^2 (22,492 cells) | `pnr/reports_cats/` |
 
 Results by test frame. Same for gate level and post-route simulations.
 
@@ -155,7 +156,7 @@ Test frames included in `tb_fft64_top` check the following cases: impulse, DC, c
 - Library: no SRAM or memory compiler, so all storage is flip-flops. `NAND3X1` is not used (its layout fails DRC rule Metal1.5) and `BUFX2` gets 1 um padding on each side.
 - Floorplan: 70% utilization, 10 um core margin, power ring on metal5/metal6, metal6 stripes.
 - Coding: synthesizable Verilog-2005, every signal declared before use, Verilator lint clean.
-- Area: the proposal estimated about 37,000 um^2 of cells. The result is 83,287 um^2 after P&R. The OSU cells are larger than the Nangate cells the estimate used, and the library has no flip-flop with an enable, so every stored bit needs extra gates. The reorder buffer alone is 40,801 um^2 against an estimate of 16,800.
+- Area: the proposal estimated about 37,000 um^2 of cells. The result is 82,633 um^2 after P&R. The OSU cells are larger than the Nangate cells the estimate used, and the library has no flip-flop with an enable, so every stored bit needs extra gates. In the baseline, the reorder buffer alone is 40,801 um^2 against an estimate of 16,800.
 
 ## References
 
