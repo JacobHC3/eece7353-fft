@@ -3,7 +3,7 @@
 ==================================================================================
 === CALIBRE::DRC-H SUMMARY REPORT
 ===
-Execution Date/Time:       Wed Dec  2 20:38:35 2026
+Execution Date/Time:       Thu Dec  3 22:21:26 2026
 Calibre Version:           v2019.4_28.13    Fri Nov 1 16:24:11 PDT 2019
 Rule File Pathname:        drc.rul
 Rule File Title:           
@@ -30,30 +30,30 @@ Keep Empty Checks:         YES
 ----------------------------------------------------------------------------------
 --- ORIGINAL LAYER STATISTICS
 ---
-LAYER pwell ...... TOTAL Original Geometry Count = 23     (64228)
-LAYER nwell ...... TOTAL Original Geometry Count = 23     (64228)
-LAYER active ..... TOTAL Original Geometry Count = 484    (675121)
-LAYER poly ....... TOTAL Original Geometry Count = 474    (604533)
-LAYER pimplant ... TOTAL Original Geometry Count = 242    (335205)
-LAYER nimplant ... TOTAL Original Geometry Count = 242    (339916)
+LAYER pwell ...... TOTAL Original Geometry Count = 23     (51689)
+LAYER nwell ...... TOTAL Original Geometry Count = 23     (51689)
+LAYER active ..... TOTAL Original Geometry Count = 496    (603607)
+LAYER poly ....... TOTAL Original Geometry Count = 490    (556320)
+LAYER pimplant ... TOTAL Original Geometry Count = 248    (299453)
+LAYER nimplant ... TOTAL Original Geometry Count = 248    (304154)
 LAYER vth ........ TOTAL Original Geometry Count = 0      (0)
 LAYER vtg ........ TOTAL Original Geometry Count = 0      (0)
-LAYER metal1 ..... TOTAL Original Geometry Count = 24286  (460355)
-LAYER contact .... TOTAL Original Geometry Count = 1250   (1315771)
-LAYER metal2 ..... TOTAL Original Geometry Count = 147490 (301046)
-LAYER metal3 ..... TOTAL Original Geometry Count = 78326  (148969)
-LAYER metal4 ..... TOTAL Original Geometry Count = 15253  (31288)
-LAYER metal5 ..... TOTAL Original Geometry Count = 1379   (5300)
-LAYER metal6 ..... TOTAL Original Geometry Count = 106    (1532)
+LAYER metal1 ..... TOTAL Original Geometry Count = 20684  (384229)
+LAYER contact .... TOTAL Original Geometry Count = 1282   (1179648)
+LAYER metal2 ..... TOTAL Original Geometry Count = 119657 (249608)
+LAYER metal3 ..... TOTAL Original Geometry Count = 66715  (127406)
+LAYER metal4 ..... TOTAL Original Geometry Count = 13906  (29332)
+LAYER metal5 ..... TOTAL Original Geometry Count = 1992   (6221)
+LAYER metal6 ..... TOTAL Original Geometry Count = 303    (1784)
 LAYER metal7 ..... TOTAL Original Geometry Count = 0      (0)
 LAYER metal8 ..... TOTAL Original Geometry Count = 0      (0)
 LAYER metal9 ..... TOTAL Original Geometry Count = 0      (0)
 LAYER metal10 .... TOTAL Original Geometry Count = 0      (0)
-LAYER via1 ....... TOTAL Original Geometry Count = 43     (150161)
-LAYER via2 ....... TOTAL Original Geometry Count = 22     (65663)
-LAYER via3 ....... TOTAL Original Geometry Count = 21     (22099)
-LAYER via4 ....... TOTAL Original Geometry Count = 11     (6268)
-LAYER via5 ....... TOTAL Original Geometry Count = 81     (6145)
+LAYER via1 ....... TOTAL Original Geometry Count = 43     (135036)
+LAYER via2 ....... TOTAL Original Geometry Count = 22     (55924)
+LAYER via3 ....... TOTAL Original Geometry Count = 21     (20588)
+LAYER via4 ....... TOTAL Original Geometry Count = 11     (6235)
+LAYER via5 ....... TOTAL Original Geometry Count = 81     (5914)
 LAYER via6 ....... TOTAL Original Geometry Count = 0      (0)
 LAYER via7 ....... TOTAL Original Geometry Count = 0      (0)
 LAYER via8 ....... TOTAL Original Geometry Count = 0      (0)
@@ -231,8 +231,8 @@ RULECHECK Antenna.metal10 ... TOTAL Result Count = 0 (0)
 ----------------------------------------------------------------------------------
 --- SUMMARY
 ---
-TOTAL CPU Time:                  33
-TOTAL REAL Time:                 11
-TOTAL Original Layer Geometries: 269756 (4597828)
+TOTAL CPU Time:                  27
+TOTAL REAL Time:                 9
+TOTAL Original Layer Geometries: 226245 (4068837)
 TOTAL DRC RuleChecks Executed:   167
 TOTAL DRC Results Generated:     0 (0)

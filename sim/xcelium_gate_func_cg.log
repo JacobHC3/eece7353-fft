@@ -1,0 +1,249 @@
+xrun: 26.03-s007: (c) Copyright 1995-2026 Cadence Design Systems, Inc.
+TOOL:	xrun	26.03-s007: Started on Dec 03, 2026 at 21:46:54 EST
+xrun
+	-access +rwc
+	-nospecify
+	-timescale 1ns/1ps
+	+incdir+../rtl
+	../tb/tb_fft64_top.v
+	../syn/out/fft64_top_netlist.v
+	/ECEnet/Apps1/linux/cad12/tools/PDKs/FreePDK45/osu_soc/lib/files/gscl45nm.v
+	-l xrun_gate_func.log
+file: ../syn/out/fft64_top_netlist.v
+	module worklib.fft_ctrl:v
+		errors: 0, warnings: 0
+	module worklib.in_deser:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1025:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1024:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1023:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1022:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1021:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1020:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1019:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1018:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1017:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1016:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1015:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1014:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1013:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1012:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1011:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1010:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1009:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1008:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1007:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1006:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1005:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1004:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1003:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1002:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1001:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_1000:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_999:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_998:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_997:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_996:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_995:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_994:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_993:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_992:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_991:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_990:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_989:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_988:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_987:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_986:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_985:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_984:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_983:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_982:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_981:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_980:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_979:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_978:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_977:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_976:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_975:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_974:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_973:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_972:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_971:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_970:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_969:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_968:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_967:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_966:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_965:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_964:v
+		errors: 0, warnings: 0
+	module worklib.clk_gate_963:v
+		errors: 0, warnings: 0
+	module worklib.reorder_buf:v
+		errors: 0, warnings: 0
+	module worklib.out_ser:v
+		errors: 0, warnings: 0
+	module worklib.delay_line_DEPTH32_WIDTH32:v
+		errors: 0, warnings: 0
+	module worklib.bf1_DELAY32:v
+		errors: 0, warnings: 0
+	module worklib.delay_line_DEPTH16_WIDTH32:v
+		errors: 0, warnings: 0
+	module worklib.bf2_DELAY16:v
+		errors: 0, warnings: 0
+	module worklib.delay_line_DEPTH8_WIDTH32:v
+		errors: 0, warnings: 0
+	module worklib.bf1_DELAY8:v
+		errors: 0, warnings: 0
+	module worklib.delay_line_DEPTH4_WIDTH32:v
+		errors: 0, warnings: 0
+	module worklib.bf2_DELAY4:v
+		errors: 0, warnings: 0
+	module worklib.delay_line_DEPTH2_WIDTH32:v
+		errors: 0, warnings: 0
+	module worklib.bf1_DELAY2:v
+		errors: 0, warnings: 0
+	module worklib.delay_line_DEPTH1_WIDTH32:v
+		errors: 0, warnings: 0
+	module worklib.bf2_DELAY1:v
+		errors: 0, warnings: 0
+	module worklib.cmult_w16:v
+		errors: 0, warnings: 0
+	module worklib.twiddle_rom_w64:v
+		errors: 0, warnings: 0
+	module worklib.cmult_w64:v
+		errors: 0, warnings: 0
+	module worklib.fft64_top:v
+		errors: 0, warnings: 0
+		Caching library 'worklib' ....... Done
+	Elaborating the design hierarchy:
+	Top level design units:
+		worklib.tb_fft64_top:v (module)
+		worklib.BUFX4:v (module)
+		worklib.CLKBUF1:v (module)
+		worklib.CLKBUF2:v (module)
+		worklib.CLKBUF3:v (module)
+		worklib.DFFNEGX1:v (module)
+		worklib.DFFSR:v (module)
+		worklib.INVX2:v (module)
+		worklib.INVX8:v (module)
+		worklib.NAND3X1:v (module)
+		worklib.OAI22X1:v (module)
+		worklib.TBUFX1:v (module)
+		worklib.TBUFX2:v (module)
+	Building instance overlay tables: .................... Done
+	Generating native compiled code:
+		worklib.bf2_DELAY1:v <0x484ea21b>
+			streams:   0, words:     0
+		worklib.bf1_DELAY2:v <0x5d67643a>
+			streams:   0, words:     0
+		worklib.bf2_DELAY4:v <0x266c32ae>
+			streams:   0, words:     0
+		worklib.bf1_DELAY8:v <0x27b3fbcc>
+			streams:   0, words:     0
+		worklib.bf2_DELAY16:v <0x1f28987c>
+			streams:   0, words:     0
+		worklib.bf1_DELAY32:v <0x0a9c5a4f>
+			streams:   0, words:     0
+		worklib.LATCH:v <0x4f9bb74c>
+			streams:   0, words:     0
+	Building instance specific data structures.
+	Loading native compiled code:     .................... Done
+	Design hierarchy summary:
+		                    Instances  Unique
+		Modules:               20,580     117
+		UDPs:                   7,508       4
+		Primitives:            39,838       6
+		Registers:              4,686      36
+		Scalar wires:           4,912       -
+		Expanded wires:            16       1
+		Always blocks:              2       2
+		Initial blocks:            10      10
+		Pseudo assignments:         4       -
+		Timing checks:         27,886       -
+		Simulation timescale:     1ps
+	Writing initial simulation snapshot: worklib.tb_fft64_top:v
+Loading snapshot worklib.tb_fft64_top:v .................... Done
+xcelium> source /ECEnet/Apps1/linux/Cadence/XCELIUM2603/tools/xcelium/files/xmsimrc
+xcelium> run
+xmsim: *W,VCDFOP: Unable to open VCD file sim/tb_fft64_top.vcd (check file permissions).
+            Time: 0 FS + 1
+
+frame 0: max error  0.00 LSB at bin 0, SNR  156.2 dB
+frame 1: max error  0.00 LSB at bin 58, SNR  168.3 dB
+  frame 2 bin  5: got ( 16383,      0)  expected (  16383.9,       0.0)
+frame 2: max error  1.37 LSB at bin 61, SNR   73.7 dB
+  frame 3 bin 13: got (  8192,      0)  expected (   8192.0,       0.0)
+  frame 3 bin 51: got (  8192,      0)  expected (   8192.0,       0.0)
+frame 3: max error  1.42 LSB at bin 7, SNR   68.3 dB
+  frame 4 bin 32: got ( 16383,      0)  expected (  16384.0,       0.0)
+frame 4: max error  1.00 LSB at bin 32, SNR   84.3 dB
+frame 5: max error  2.91 LSB at bin 0, SNR   70.3 dB
+TEST PASSED: 6 frames within 4 LSB of DFT/64
+Simulation complete via $finish(1) at time 6410 NS + 0
+../tb/tb_fft64_top.v:163         $finish;
+xcelium> exit
+TOOL:	xrun	26.03-s007: Exiting on Dec 03, 2026 at 21:47:05 EST  (total: 00:00:11)

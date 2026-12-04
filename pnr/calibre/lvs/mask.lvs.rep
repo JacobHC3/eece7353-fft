@@ -16,7 +16,7 @@ LAYOUT NAME:              mask.lvs.rep.sp ('fft64_top')
 SOURCE NAME:              fft64_top.sp ('fft64_top')
 RULE FILE:                lvs.rul
 RULE FILE TITLE:          LVS Rule File for FreePDK45
-CREATION TIME:            Wed Dec  2 20:39:02 2026
+CREATION TIME:            Thu Dec  3 22:21:46 2026
 CURRENT DIRECTORY:        /Users/Grad/cbuitano/eece7353-fft/pnr/calibre/lvs
 USER NAME:                cbuitano
 CALIBRE VERSION:          v2019.4_28.13    Fri Nov 1 16:24:11 PDT 2019
@@ -174,12 +174,12 @@ INITIAL NUMBERS OF OBJECTS
                 ------    ------         --------------
  Ports:             39        39
 
- Nets:          128498    128504    *
+ Nets:          118858    118864    *
 
- Instances:     119058    119032    *    MN (4 pins)
-                119059    119524    *    MP (4 pins)
+ Instances:     109437    109409    *    MN (4 pins)
+                109439    109907    *    MP (4 pins)
                 ------    ------
- Total Inst:    238117    238556
+ Total Inst:    218876    219316
 
 
 NUMBERS OF OBJECTS AFTER TRANSFORMATION
@@ -189,32 +189,32 @@ NUMBERS OF OBJECTS AFTER TRANSFORMATION
                 ------    ------         --------------
  Ports:             39        39
 
- Nets:           48924     48924
+ Nets:           45119     45119
 
- Instances:        120       120         MN (4 pins)
-                  3248      3248         MP (4 pins)
-                  4433      4433         SPDW_2_1 (4 pins)
-                  1184      1184         SPDW_3_1 (5 pins)
-                  1305      1305         SPUP_2_1 (4 pins)
-                  1672      1672         SPUP_2_2 (5 pins)
-                  1184      1184         SPUP_3_1 (5 pins)
-                 23620     23620         _invv (4 pins)
-                   297       297         _invx2v (4 pins)
-                     1         1         _invx3v (4 pins)
+ Instances:        119       119         MN (4 pins)
+                  1189      1189         MP (4 pins)
+                  2398      2398         SPDW_2_1 (4 pins)
+                  1205      1205         SPDW_3_1 (5 pins)
+                  1328      1328         SPUP_2_1 (4 pins)
+                  1645      1645         SPUP_2_2 (5 pins)
+                  1205      1205         SPUP_3_1 (5 pins)
+                 23744     23744         _invv (4 pins)
+                   298       298         _invx2v (4 pins)
+                     2         2         _invx3v (4 pins)
                    669       669         _invx4v (4 pins)
-                  3524      3524         _nand2v (5 pins)
-                  1063      1063         _nor2v (5 pins)
-                   164       164         _nor3v (6 pins)
-                  1184      1184         _sdw3v (5 pins)
-                 28840     28840         _smn2v (4 pins)
-                 28624     28624         _smp2v (4 pins)
-                  1184      1184         _sup3v (5 pins)
+                     2         2         _invx8v (4 pins)
+                  1709      1709         _nand2v (5 pins)
+                   983       983         _nor2v (5 pins)
+                   166       166         _nor3v (6 pins)
+                  1205      1205         _sdw3v (5 pins)
+                 28814     28814         _smn2v (4 pins)
+                 26594     26594         _smp2v (4 pins)
+                  1205      1205         _sup3v (5 pins)
                     28        28         _xnor2v (5 pins)
-                     4         4         _xnori2v (5 pins)
-                    28        28         _xor2v (5 pins)
-                     1         1         _xori2v (5 pins)
+                     7         7         _xnori2v (5 pins)
+                    26        26         _xor2v (5 pins)
                 ------    ------
- Total Inst:    102377    102377
+ Total Inst:     94541     94541
 
 
        * = Number of objects in layout different from number in source.
@@ -231,138 +231,138 @@ NUMBERS OF OBJECTS AFTER TRANSFORMATION
                   -------    -------    ---------    ---------    ---------
    Ports:              39         39            0            0
 
-   Nets:            48924      48924            0            0
+   Nets:            45119      45119            0            0
 
-   Instances:         120        120            0            0    MN(NMOS_VTL)
-                     3248       3248            0            0    MP(PMOS_VTL)
-                     4433       4433            0            0    SPDW_2_1
-                     1184       1184            0            0    SPDW_3_1
-                     1305       1305            0            0    SPUP_2_1
-                     1672       1672            0            0    SPUP_2_2
-                     1184       1184            0            0    SPUP_3_1
-                    23620      23620            0            0    _invv
-                      297        297            0            0    _invx2v
-                        1          1            0            0    _invx3v
+   Instances:         119        119            0            0    MN(NMOS_VTL)
+                     1189       1189            0            0    MP(PMOS_VTL)
+                     2398       2398            0            0    SPDW_2_1
+                     1205       1205            0            0    SPDW_3_1
+                     1328       1328            0            0    SPUP_2_1
+                     1645       1645            0            0    SPUP_2_2
+                     1205       1205            0            0    SPUP_3_1
+                    23744      23744            0            0    _invv
+                      298        298            0            0    _invx2v
+                        2          2            0            0    _invx3v
                       669        669            0            0    _invx4v
-                     3524       3524            0            0    _nand2v
-                     1063       1063            0            0    _nor2v
-                      164        164            0            0    _nor3v
-                     1184       1184            0            0    _sdw3v
-                    28840      28840            0            0    _smn2v
-                    28624      28624            0            0    _smp2v
-                     1184       1184            0            0    _sup3v
+                        2          2            0            0    _invx8v
+                     1709       1709            0            0    _nand2v
+                      983        983            0            0    _nor2v
+                      166        166            0            0    _nor3v
+                     1205       1205            0            0    _sdw3v
+                    28814      28814            0            0    _smn2v
+                    26594      26594            0            0    _smp2v
+                     1205       1205            0            0    _sup3v
                        28         28            0            0    _xnor2v
-                        4          4            0            0    _xnori2v
-                       28         28            0            0    _xor2v
-                        1          1            0            0    _xori2v
+                        7          7            0            0    _xnori2v
+                       26         26            0            0    _xor2v
                   -------    -------    ---------    ---------
-   Total Inst:     102377     102377            0            0
+   Total Inst:      94541      94541            0            0
 
 
 o Statistics:
 
-   10963 layout mos transistors were reduced to 5480.  4 connecting nets were deleted.
-     5479 mos transistors were deleted by parallel reduction.
-     4 mos transistors and 4 connecting nets were deleted by series reduction.
-   11840 source mos transistors were reduced to 5918.  4 connecting nets were deleted.
-     5918 mos transistors were deleted by parallel reduction.
-     4 mos transistors and 4 connecting nets were deleted by series reduction.
+   11070 layout mos transistors were reduced to 5532.  10 connecting nets were deleted.
+     5528 mos transistors were deleted by parallel reduction.
+     10 mos transistors and 10 connecting nets were deleted by series reduction.
+   11948 source mos transistors were reduced to 5970.  10 connecting nets were deleted.
+     5968 mos transistors were deleted by parallel reduction.
+     10 mos transistors and 10 connecting nets were deleted by series reduction.
 
    6 source nets had all their pins removed and were deleted.
 
 
 o Initial Correspondence Points:
 
-   Ports:        vdd gnd CLK OUT_DATA[13] OUT_DATA[10] OUT_DATA[14] OUT_DATA[7] OUT_DATA[1]
-                 OUT_DATA[0] OUT_DATA[2] RST_N OUT_DATA[3] OUT_DATA[4] OUT_DATA[5] OUT_DATA[6]
-                 OUT_DATA[8] OUT_DATA[9] OUT_DATA[11] OUT_DATA[12] OUT_DATA[15] OUT_SOF
-                 OUT_VALID IN_DATA[2] IN_DATA[3] IN_DATA[4] IN_DATA[5] IN_DATA[6] IN_DATA[7]
-                 IN_DATA[8] IN_DATA[9] IN_DATA[10] IN_DATA[11] IN_DATA[12] IN_DATA[13]
-                 IN_DATA[14] IN_DATA[15] IN_VALID IN_DATA[0] IN_DATA[1]
+   Ports:        vdd gnd CLK IN_DATA[4] IN_DATA[5] IN_DATA[8] IN_DATA[9] IN_DATA[13] IN_DATA[6]
+                 IN_DATA[12] IN_DATA[11] IN_DATA[10] OUT_DATA[0] OUT_DATA[2] OUT_DATA[3]
+                 IN_DATA[2] IN_DATA[1] IN_DATA[0] RST_N OUT_DATA[4] OUT_DATA[5] OUT_DATA[6]
+                 OUT_DATA[7] OUT_DATA[8] OUT_DATA[9] OUT_DATA[10] OUT_DATA[11] OUT_DATA[12]
+                 OUT_DATA[13] OUT_DATA[14] OUT_DATA[15] OUT_SOF OUT_VALID IN_DATA[3] IN_DATA[7]
+                 IN_DATA[14] IN_DATA[15] IN_VALID OUT_DATA[1]
 
 
 o Matched Mosfets Which Have Been Unequally Reduced:
 
-       X1/X12768/M5(199.190,303.207)                             Xu_reorder/Xg6984__8246/M5
-       ** missing smashed mosfet **                              Xu_reorder/Xg6984__8246/M4
+       X1/X5122/M5(98.110,278.507)                               Xu_reorder/Xg34038__2398/M5
+       ** missing smashed mosfet **                              Xu_reorder/Xg34038__2398/M4
 
-       X1/X12768/M4(199.000,303.207)                             Xu_reorder/Xg6984__8246/M3
-       ** missing smashed mosfet **                              Xu_reorder/Xg6984__8246/M2
+       X1/X5122/M4(97.920,278.507)                               Xu_reorder/Xg34038__2398/M3
+       ** missing smashed mosfet **                              Xu_reorder/Xg34038__2398/M2
 
-       X1/X12768/M3(198.810,303.207)                             Xu_reorder/Xg6984__8246/M1
-       ** missing smashed mosfet **                              Xu_reorder/Xg6984__8246/M0
+       X1/X5122/M3(97.730,278.507)                               Xu_reorder/Xg34038__2398/M1
+       ** missing smashed mosfet **                              Xu_reorder/Xg34038__2398/M0
 
-       X1/X12769/M5(200.330,303.207)                             Xu_reorder/Xg6952__1617/M5
-       ** missing smashed mosfet **                              Xu_reorder/Xg6952__1617/M4
+       X0/X8256/M3(102.290,319.613)                              Xu_reorder/Xg34154__8428/M1
+       ** missing smashed mosfet **                              Xu_reorder/Xg34154__8428/M0
 
-       X1/X12769/M4(200.140,303.207)                             Xu_reorder/Xg6952__1617/M3
-       ** missing smashed mosfet **                              Xu_reorder/Xg6952__1617/M2
+       X0/X8256/M4(102.480,319.613)                              Xu_reorder/Xg34154__8428/M3
+       ** missing smashed mosfet **                              Xu_reorder/Xg34154__8428/M2
 
-       X1/X12769/M3(199.950,303.207)                             Xu_reorder/Xg6952__1617/M1
-       ** missing smashed mosfet **                              Xu_reorder/Xg6952__1617/M0
+       X0/X8256/M5(102.670,319.613)                              Xu_reorder/Xg34154__8428/M5
+       ** missing smashed mosfet **                              Xu_reorder/Xg34154__8428/M4
 
-       X1/X12736/M5(92.790,283.447)                              Xu_reorder/Xg6929__7098/M5
-       ** missing smashed mosfet **                              Xu_reorder/Xg6929__7098/M4
+       X3/X9634/M4(77.400,240.572)                               Xu_reorder/Xg34148__6417/M3
+       ** missing smashed mosfet **                              Xu_reorder/Xg34148__6417/M2
 
-       X1/X12736/M4(92.600,283.447)                              Xu_reorder/Xg6929__7098/M3
-       ** missing smashed mosfet **                              Xu_reorder/Xg6929__7098/M2
+       X3/X9634/M5(77.590,240.572)                               Xu_reorder/Xg34148__6417/M5
+       ** missing smashed mosfet **                              Xu_reorder/Xg34148__6417/M4
 
-       X1/X12736/M3(92.410,283.447)                              Xu_reorder/Xg6929__7098/M1
-       ** missing smashed mosfet **                              Xu_reorder/Xg6929__7098/M0
+       X3/X9634/M3(77.210,240.572)                               Xu_reorder/Xg34148__6417/M1
+       ** missing smashed mosfet **                              Xu_reorder/Xg34148__6417/M0
 
-       X1/X12735/M3(90.130,304.793)                              Xu_reorder/Xg6988__5115/M1
-       ** missing smashed mosfet **                              Xu_reorder/Xg6988__5115/M0
+       X4/X10528/M4(94.880,205.993)                              Xu_reorder/Xg34098__8428/M3
+       ** missing smashed mosfet **                              Xu_reorder/Xg34098__8428/M2
 
-       X1/X12735/M5(90.510,304.793)                              Xu_reorder/Xg6988__5115/M5
-       ** missing smashed mosfet **                              Xu_reorder/Xg6988__5115/M4
+       X4/X10528/M3(94.690,205.993)                              Xu_reorder/Xg34098__8428/M1
+       ** missing smashed mosfet **                              Xu_reorder/Xg34098__8428/M0
 
-       X1/X12735/M4(90.320,304.793)                              Xu_reorder/Xg6988__5115/M3
-       ** missing smashed mosfet **                              Xu_reorder/Xg6988__5115/M2
+       X4/X10528/M5(95.070,205.993)                              Xu_reorder/Xg34098__8428/M5
+       ** missing smashed mosfet **                              Xu_reorder/Xg34098__8428/M4
 
-       X1/X12734/M5(89.750,303.207)                              Xu_reorder/Xg6946__6260/M5
-       ** missing smashed mosfet **                              Xu_reorder/Xg6946__6260/M4
+       X3/X9635/M5(82.530,225.752)                               Xu_reorder/Xg34129__3680/M5
+       ** missing smashed mosfet **                              Xu_reorder/Xg34129__3680/M4
 
-       X1/X12734/M4(89.560,303.207)                              Xu_reorder/Xg6946__6260/M3
-       ** missing smashed mosfet **                              Xu_reorder/Xg6946__6260/M2
+       X3/X9635/M3(82.150,225.752)                               Xu_reorder/Xg34129__3680/M1
+       ** missing smashed mosfet **                              Xu_reorder/Xg34129__3680/M0
 
-       X1/X12734/M3(89.370,303.207)                              Xu_reorder/Xg6946__6260/M1
-       ** missing smashed mosfet **                              Xu_reorder/Xg6946__6260/M0
+       X3/X9635/M4(82.340,225.752)                               Xu_reorder/Xg34129__3680/M3
+       ** missing smashed mosfet **                              Xu_reorder/Xg34129__3680/M2
 
-       X1/X12733/M5(87.090,278.507)                              Xu_reorder/Xg6993__9945/M5
-       ** missing smashed mosfet **                              Xu_reorder/Xg6993__9945/M4
+       X4/X10518/M5(64.670,189.588)                              Xu_ser/Xg679/M5
+       ** missing smashed mosfet **                              Xu_ser/Xg679/M4
 
-       X1/X12733/M4(86.900,278.507)                              Xu_reorder/Xg6993__9945/M3
-       ** missing smashed mosfet **                              Xu_reorder/Xg6993__9945/M2
+       X4/X10518/M4(64.480,189.588)                              Xu_ser/Xg679/M3
+       ** missing smashed mosfet **                              Xu_ser/Xg679/M2
 
-       X1/X12733/M3(86.710,278.507)                              Xu_reorder/Xg6993__9945/M1
-       ** missing smashed mosfet **                              Xu_reorder/Xg6993__9945/M0
+       X4/X10518/M3(64.290,189.588)                              Xu_ser/Xg679/M1
+       ** missing smashed mosfet **                              Xu_ser/Xg679/M0
 
-       X1/X12729/M5(75.310,303.207)                              Xu_reorder/Xg7024__1666/M5
-       ** missing smashed mosfet **                              Xu_reorder/Xg7024__1666/M4
+       X5/X10071/M5(65.050,135.248)                              Xu_tw16/Xinc_add_50_47_g536/M5
+       ** missing smashed mosfet **                              Xu_tw16/Xinc_add_50_47_g536/M4
 
-       X1/X12729/M4(75.120,303.207)                              Xu_reorder/Xg7024__1666/M3
-       ** missing smashed mosfet **                              Xu_reorder/Xg7024__1666/M2
+       X5/X10071/M4(64.860,135.248)                              Xu_tw16/Xinc_add_50_47_g536/M3
+       ** missing smashed mosfet **                              Xu_tw16/Xinc_add_50_47_g536/M2
 
-       X1/X12729/M3(74.930,303.207)                              Xu_reorder/Xg7024__1666/M1
-       ** missing smashed mosfet **                              Xu_reorder/Xg7024__1666/M0
+       X5/X10071/M3(64.670,135.248)                              Xu_tw16/Xinc_add_50_47_g536/M1
+       ** missing smashed mosfet **                              Xu_tw16/Xinc_add_50_47_g536/M0
 
-       X1/X12727/M3(66.950,280.092)                              Xu_reorder/Xg6918__6260/M1
-       ** missing smashed mosfet **                              Xu_reorder/Xg6918__6260/M0
+       X3/X9647/M5(97.350,229.107)                               Xu_reorder/Xg34153__4319/M5
+       ** missing smashed mosfet **                              Xu_reorder/Xg34153__4319/M4
 
-       X1/X12727/M5(67.330,280.092)                              Xu_reorder/Xg6918__6260/M5
-       ** missing smashed mosfet **                              Xu_reorder/Xg6918__6260/M4
+       X3/X9647/M3(96.970,229.107)                               Xu_reorder/Xg34153__4319/M1
+       ** missing smashed mosfet **                              Xu_reorder/Xg34153__4319/M0
 
-       X1/X12727/M4(67.140,280.092)                              Xu_reorder/Xg6918__6260/M3
-       ** missing smashed mosfet **                              Xu_reorder/Xg6918__6260/M2
+       X3/X9647/M4(97.160,229.107)                               Xu_reorder/Xg34153__4319/M3
+       ** missing smashed mosfet **                              Xu_reorder/Xg34153__4319/M2
 
-       X1/X12725/M5(63.530,304.793)                              Xu_reorder/Xg6989__7482/M5
-       ** missing smashed mosfet **                              Xu_reorder/Xg6989__7482/M4
+       X4/X10534/M5(119.390,199.468)                             Xu_reorder/Xg34136__6131/M5
+       ** missing smashed mosfet **                              Xu_reorder/Xg34136__6131/M4
 
-       X1/X12725/M4(63.340,304.793)                              Xu_reorder/Xg6989__7482/M3
-       ** missing smashed mosfet **                              Xu_reorder/Xg6989__7482/M2
+       X4/X10534/M4(119.200,199.468)                             Xu_reorder/Xg34136__6131/M3
+       ** missing smashed mosfet **                              Xu_reorder/Xg34136__6131/M2
 
-       X1/X12725/M3(63.150,304.793)                              Xu_reorder/Xg6989__7482/M1
-       ** missing smashed mosfet **                              Xu_reorder/Xg6989__7482/M0
+       X4/X10534/M3(119.010,199.468)                             Xu_reorder/Xg34136__6131/M1
+       ** missing smashed mosfet **                              Xu_reorder/Xg34136__6131/M0
 
 
 
