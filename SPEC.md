@@ -159,7 +159,7 @@ Test frames included in `tb_fft64_top` check the following cases: impulse, DC, c
 
 ## References
 
-1. S. He, M. Torkelson, "Design and implementation of a 1024-point pipeline FFT processor," Proc. IEEE Custom Integrated Circuits Conf., pp. 131-134, 1998.
-2. G. K. Ganjikunta, S. K. Sahoo, "An area-efficient and low-power 64-point pipeline Fast Fourier Transform for OFDM applications," Integration, the VLSI Journal, vol. 57, pp. 125-131, 2017.
-3. K. Maharatna, E. Grass, U. Jagdhold, "A 64-point Fourier transform chip for high-speed wireless LAN application using OFDM," IEEE J. Solid-State Circuits, vol. 39, no. 3, pp. 484-493, 2004.
+1. S. He, M. Torkelson, "Design and implementation of a 1024-point pipeline FFT processor," Proc. IEEE Custom Integrated Circuits Conf., pp. 131-134, 1998. (`references/he1998_1024pt_pipeline_fft.pdf`)
+2. G. K. Ganjikunta, S. K. Sahoo, "An area-efficient and low-power 64-point pipeline Fast Fourier Transform for OFDM applications," Integration, the VLSI Journal, vol. 57, pp. 125-131, 2017. (`references/ganjikunta2017_64pt_pipeline_fft.pdf`)
+3. K. Maharatna, E. Grass, U. Jagdhold, "A 64-point Fourier transform chip for high-speed wireless LAN application using OFDM," IEEE J. Solid-State Circuits, vol. 39, no. 3, pp. 484-493, 2004. (`references/maharatna2004_64pt_fft_chip.pdf`)
 4. Nangate Inc., "Nangate 45nm Open Cell Library (NangateOpenCellLibrary_typical.lib), for FreePDK45," 2011. Distributed with The OpenROAD Project, OpenROAD-flow-scripts, flow/platforms/nangate45/lib.
