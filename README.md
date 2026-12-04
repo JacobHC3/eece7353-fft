@@ -84,6 +84,24 @@ eece7353-fft/
 | `reports_final/` | Innovus reports and log for the final layout |
 | `results.md` | P&R, DRC, and LVS results and run history |
 
+## Layout
+
+| Placed design | Block placement |
+| --- | --- |
+| ![Placed chip with trial routing](docs/images/chip_placed.png) | ![Block regions in the Innovus amoeba view](docs/images/chip_blocks.png) |
+| Full chip after placement in Innovus. Power ring and metal6 stripes in orange, input pins on the right edge, output pins on the left. | Where each block's cells landed. `u_reorder` takes the top left, and the pipeline runs from `u_st1` on the right down and across to `u_st6` on the left. |
+| ![Standard cells only](docs/images/chip_cells.png) | ![2.5D view of the GDS in KLayout](docs/images/gds_2p5d.png) |
+| Standard cells with the wires hidden. The gaps between blocks follow the placement guides. | 2.5D view of a small patch of the final GDS in KLayout, with layer heights stretched. Power straps on top, signal routing in the middle, standard cells at the bottom. |
+
+| Clock routing | Critical path |
+| --- | --- |
+| ![Clock nets highlighted in the layout](docs/images/clock_nets.png) | ![Worst setup path highlighted in the layout](docs/images/critical_path.png) |
+| Clock nets after clock tree synthesis, spreading from the `clk` pin at the top. The bottom left (`u_tw16`) and bottom middle (`u_tw64`) are mostly multiplier logic with few flip-flops, so little clock reaches them. | Worst setup path after routing, slack +0.027 ns, inside `u_tw64`. It runs from the index register through the twiddle ROM, the multiplier and the rounding logic to the output register, 89 logic levels and about 1,088 um of wire. |
+
+![Clock tree in the CCOpt Clock Tree Debugger](docs/images/clock_tree.png)
+
+Clock tree from the `clk` pin (top) through three buffer levels (green) to about 4,600 flip-flops (red). The vertical axis is clock arrival time in ns. The clock reaches the flip-flops between about 0.24 and 0.30 ns, so skew is about 60 ps.
+
 ## Viewing the Layout
 
 | Tool | Steps |
